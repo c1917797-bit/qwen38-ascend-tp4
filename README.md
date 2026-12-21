@@ -1,6 +1,32 @@
 # Qwen3.8-27B BF16 · Ascend 910B4 TP4
 
-四卡长输入推理的 Ascend C 算子、PyTorch 桥、GDN 图回放与跨层通信重叠实验。包含独立验证程序和两次运行的脱敏记录。无需原开发环境的账号、调度器或其他代码仓库即可复核已发布的性能数据。
+四卡长输入推理的 Ascend C 算子、PyTorch 桥、GDN 图回放与跨层通信重叠实验。包含独立验证程序、单算子测量与整模复测的脱敏记录。无需原开发环境的账号、调度器或其他代码仓库即可复核已发布的性能数据。
+
+## 目录重构后的 910B4 验收
+
+从源码重新构建并在 Qwen3.8-27B BF16、TP4、vLLM-Ascend 0.30.0、CANN 9.2.1 上运行。20 轮均达到 30% 的吞吐目标，合并提升 **37.15%**，最低一轮 **34.89%**。本次比较 93,239,967,744 个 QKV BF16 元素和 23,488 个输出 token，均与原生一致。
+
+|每请求输入|BS|配对|对照毫秒|候选毫秒|合并吞吐增幅|最低单轮|token 差异|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|4096|1|6|1611.78|1167.94|38.00%|37.05%|0 / 480|
+|4096|32|4|23803.01|17193.02|38.45%|38.03%|0 / 11,264|
+|8192|1|6|2296.80|1666.42|37.83%|34.89%|0 / 480|
+|8192|32|4|44858.74|32891.85|36.38%|36.13%|0 / 11,264|
+
+对照组已有 QKV 优化和整批 GDN 图回放，候选组使用组合优化，原生 eager 仅用于数值对照。每请求输出 16 个 token，计时包含 Prefill 与 Decode。吞吐增幅按 `对照总时长 / 候选总时长 - 1` 计算。结果适用于该离线负载，无法归因到某个单独算子。
+
+[本次逐轮纳秒数与检查摘要](evidence/delivery.json) · [单算子验证](#单算子验证) · [在自己的 910 上重跑](#在自己的-910-上重跑)
+
+### 普通电脑离线复核
+
+```bash
+git clone https://github.com/c1917797-bit/qwen38-ascend-tp4.git
+cd qwen38-ascend-tp4
+python -I -B benchmarks/operator/verify.py
+python -I -B benchmarks/model/delivery.py
+```
+
+两条命令只需 Python 3.11 或 3.12 标准库，分别复核独立算子记录和本次整模配对。公开摘要保留校验计数及运行指纹，完整张量、token 和设备日志留在测试端。重新检查原始输出需执行真机流程。
 
 ## 单算子验证
 
@@ -31,7 +57,7 @@ python3 -I -B common/report.py "$OP_RESULTS" --operator l2norm_fwd \
   --out "$work/result.json" --markdown "$work/result.md"
 ```
 
-本次在 910B4 完成 42 个独立用例，输出逐位差异为零。41 个用例的调用中位时延下降。[AddRMSNorm 的 513 行分支](operators/add_rms_norm/profiling/README.md)慢了 9.70%，整模只在 5248 行且模式 2 时选用这一版本。独立报告覆盖解码、预填充和状态读写。BS32 批量拷贝采用按实际段数与大小合成的地址序列。所有降幅均按各用例的原生对照计算。
+本次在 910B4 完成 [8 个独立示例](evidence/examples.json)和 42 个独立用例，输出逐位差异为零。41 个用例的调用中位时延下降。[AddRMSNorm 的 513 行分支](operators/add_rms_norm/profiling/README.md)慢了 9.70%，整模只在 5248 行且模式 2 时选用这一版本。独立报告覆盖解码、预填充和状态读写。BS32 批量拷贝采用按实际段数与大小合成的地址序列。所有降幅均按各用例的原生对照计算。
 
 普通电脑用 Python 标准库即可复核[独立测量记录](evidence/operators/)，包括 20 组 msprof 采样摘要。汇总脚本可以在新路径重新生成完整性能表。
 
@@ -48,8 +74,6 @@ python3 -I -B common/report.py evidence/operators --out "$out/ops.json" --markdo
 普通电脑使用 Python 3.11 或 3.12 即可。只用标准库，无需安装 Torch 或连接设备。
 
 ```bash
-git clone https://github.com/c1917797-bit/qwen38-ascend-tp4.git
-cd qwen38-ascend-tp4
 python -I -B verify.py
 ```
 
@@ -134,6 +158,14 @@ Q38_ENABLE=1 bash reproduce.sh b4b
 Q38_ENABLE=1 bash reproduce.sh b8b
 # 无设备，重算本次新结果
 Q38_ENABLE=1 bash reproduce.sh matrix
+```
+
+验收通过后，可从同一个运行目录导出仅含配对计时、数值检查计数和指纹的摘要。以下脚本会再执行一次私有验证，导出到新文件。回到相同的模型、镜像和源码环境后使用。
+
+```bash
+Q38_ENABLE=1 python3 -I -B benchmarks/model/delivery.py \
+  --export-runtime "$Q38_BUILD_ROOT/runtime" --file "$Q38_BUILD_ROOT/delivery.json"
+python3 -I -B benchmarks/model/delivery.py --file "$Q38_BUILD_ROOT/delivery.json"
 ```
 
 保留 `$Q38_BUILD_ROOT/runtime/results` 和 `logs` 作为私有证据。检查器要求新桥已在四个进程中实际加载、实测张量和状态逐位一致、所有输出 token 相同、同一构建的 20 对计时每轮均达到 30%。脚本不覆盖旧结果。运行中止后保留失败目录，先排除问题，再使用新的构建目录。结束实验进程后，正式镜像无需恢复补丁。

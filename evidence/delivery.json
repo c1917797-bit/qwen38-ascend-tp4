@@ -1,0 +1,156 @@
+{
+  "schema": "q38.tp4.pairs.v1",
+  "sources_sha256": "da7db8197b9d8b1781fdb76eb0c425998c94b7b9fd98c9b336022548b5a7a2dd",
+  "guard": "20a620607850a68a8fb33e9f21deb03d8cab68df43290478827d46833b1bea7b",
+  "policy_sha256": "81e0b9cf70103dcfbbcb22354ce3e48935f93404e57cb705bade0037afa066c3",
+  "runs": {
+    "b4s": {
+      "prompt": 4096,
+      "batch": 1,
+      "output": 16,
+      "compared_tokens": 480,
+      "token_mismatches": 0,
+      "qkv_bf16_elements": 942964736,
+      "audit_sha256": "13f88a7667743e0627548555600d8fcf7b10050ccbfc35cd36dcd5b48c45277a",
+      "timing_sha256": "fb3360650c1dfe1fa6db66bb608b9a5c2f56f3814d62d8853a8dd1055864cc15",
+      "pairs": [
+        {
+          "iteration": 0,
+          "baseline_ns": 1631382270,
+          "trial_ns": 1167223050
+        },
+        {
+          "iteration": 1,
+          "baseline_ns": 1616112260,
+          "trial_ns": 1170358550
+        },
+        {
+          "iteration": 2,
+          "baseline_ns": 1614646350,
+          "trial_ns": 1165643980
+        },
+        {
+          "iteration": 3,
+          "baseline_ns": 1611267070,
+          "trial_ns": 1171810550
+        },
+        {
+          "iteration": 4,
+          "baseline_ns": 1601198900,
+          "trial_ns": 1168317930
+        },
+        {
+          "iteration": 5,
+          "baseline_ns": 1596083260,
+          "trial_ns": 1164270290
+        }
+      ]
+    },
+    "b4b": {
+      "prompt": 4096,
+      "batch": 32,
+      "output": 16,
+      "compared_tokens": 11264,
+      "token_mismatches": 0,
+      "qkv_bf16_elements": 30174871552,
+      "audit_sha256": "b0cfceef6a5609dc9df7798643f042a1c25c0fdc8aa9d6098b3446e6e3946294",
+      "timing_sha256": "fb1f13ec5dda5c8ccb7ca4475b0318125fda92619b62d477f7b094906e49ed97",
+      "pairs": [
+        {
+          "iteration": 0,
+          "baseline_ns": 23764933500,
+          "trial_ns": 17167665040
+        },
+        {
+          "iteration": 1,
+          "baseline_ns": 23925288310,
+          "trial_ns": 17185316910
+        },
+        {
+          "iteration": 2,
+          "baseline_ns": 23766466500,
+          "trial_ns": 17208828170
+        },
+        {
+          "iteration": 3,
+          "baseline_ns": 23755348050,
+          "trial_ns": 17210281250
+        }
+      ]
+    },
+    "b8s": {
+      "prompt": 8192,
+      "batch": 1,
+      "output": 16,
+      "compared_tokens": 480,
+      "token_mismatches": 0,
+      "qkv_bf16_elements": 1882488832,
+      "audit_sha256": "94f46ab8a6de84219e24161d3f0482e8da8f15674d47186e8a1eabfa5964b00e",
+      "timing_sha256": "0bd672aa7ad13c682a29ce3379edb31e99b814e2e816ce679438e15262932bae",
+      "pairs": [
+        {
+          "iteration": 0,
+          "baseline_ns": 2356441480,
+          "trial_ns": 1671162420
+        },
+        {
+          "iteration": 1,
+          "baseline_ns": 2327698410,
+          "trial_ns": 1670479610
+        },
+        {
+          "iteration": 2,
+          "baseline_ns": 2240738700,
+          "trial_ns": 1661157830
+        },
+        {
+          "iteration": 3,
+          "baseline_ns": 2321391180,
+          "trial_ns": 1667442900
+        },
+        {
+          "iteration": 4,
+          "baseline_ns": 2262956890,
+          "trial_ns": 1660861390
+        },
+        {
+          "iteration": 5,
+          "baseline_ns": 2271577530,
+          "trial_ns": 1667392280
+        }
+      ]
+    },
+    "b8b": {
+      "prompt": 8192,
+      "batch": 32,
+      "output": 16,
+      "compared_tokens": 11264,
+      "token_mismatches": 0,
+      "qkv_bf16_elements": 60239642624,
+      "audit_sha256": "2da9ece073d0264b36f0560ae4565a9a4aae898105813f6b60592125e0470a8b",
+      "timing_sha256": "0d3b2a1b19a48e10b8e098f1e5e69f7b6abdfe92ae6786189155ad0108711221",
+      "pairs": [
+        {
+          "iteration": 0,
+          "baseline_ns": 44894005660,
+          "trial_ns": 32897100490
+        },
+        {
+          "iteration": 1,
+          "baseline_ns": 44711311550,
+          "trial_ns": 32845329700
+        },
+        {
+          "iteration": 2,
+          "baseline_ns": 44936383150,
+          "trial_ns": 32919287000
+        },
+        {
+          "iteration": 3,
+          "baseline_ns": 44893275610,
+          "trial_ns": 32905679040
+        }
+      ]
+    }
+  }
+}

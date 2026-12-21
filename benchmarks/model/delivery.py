@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -26,8 +27,10 @@ def digest(path):
 
 def export(runtime):
     # Re-run the private verifier before projecting onto public fields.
+    env = dict(os.environ, Q38_BUILD_ROOT=str(runtime.parent),
+               Q38_REFERENCE_ROOT=str(ROOT / "evidence/reference"))
     proof = json.loads(subprocess.check_output(
-        [sys.executable, "-B", "rebuild31-preflight/verify31.py", "matrix"], cwd=runtime))
+        ["bash", "rebuild31-preflight/preflight.sh", "matrix"], cwd=runtime, env=env))
     require(proof["verified"] is True, "private verification failed")
     runs = {}
     for tag in CASES:
