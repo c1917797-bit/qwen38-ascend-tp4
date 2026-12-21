@@ -104,7 +104,7 @@ def _export(dst, operator):
     if (capture["schema"], capture["mode"], capture["operator"]) != (SCHEMA, "capture", operator):
         raise ValueError("capture metadata mismatch")
     cases = list(capture.pop("cases"))
-    if cases != list(prof.profile_cases(operator)) or capture["samples"] != SAMPLES:
+    if cases != list(prof.profile_cases(operator, bool(set(cases) & set(prof.PREFILL)))) or capture["samples"] != SAMPLES:
         raise ValueError("invalid capture windows")
     del capture["mode"]
     data = prof.export(dst / "msprof", operator, cases, capture["samples"])
@@ -142,7 +142,7 @@ def run(operator, mode):
     init_device_properties_triton()
     sync = torch.npu.synchronize
     checks, timings, selected = {}, {}, {}
-    shapes = prof.profile_cases(operator)
+    shapes = prof.profile_cases(operator, (runtime / 'q38fix.so').is_file())
     with torch.inference_mode():
         for case in checked_cases(folder):
             if not (do_acc or do_bench) and case.name not in shapes:

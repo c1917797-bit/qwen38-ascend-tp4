@@ -89,7 +89,7 @@ def summarize(operator, accuracy, benchmark, profile):
     require((benchmark["rounds"], benchmark["warmup"], benchmark["repeats"],
              profile["samples"], profile["warmup"]) == (ROUNDS, WARMUP, REPEATS, SAMPLES, WARMUP),
             "measurement protocol changed")
-    shapes = set(prof.profile_cases(operator))
+    shapes = set(prof.profile_cases(operator, bool(set(accuracy['cases']) & set(prof.PREFILL))))
     checks = accuracy["cases"]
     require(set(checks) == set(benchmark["cases"]) == shapes | EXTRA_CASES.get(operator, set())
             and set(profile["cases"]) == shapes, f"{operator}: incomplete case coverage")

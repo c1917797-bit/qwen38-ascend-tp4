@@ -15,7 +15,7 @@ from pathlib import Path
 
 # Only these known op identifiers can appear in the shareable summary.
 KERNELS = {
-    "split_qkv_rmsnorm_mrope": ("split_qkv_rmsnorm_mrope_kernel", ("q38_qkv",)),
+    "split_qkv_rmsnorm_mrope": ("split_qkv_rmsnorm_mrope_kernel", ("q38_qkv", "SplitQkvRmsnormMrope_564701d84b8b3c8e7ef0f63c6111b9ab")),
     "add_rms_norm": ("AddRmsNorm", ("q38_pair30",)),
     "l2norm_fwd": ("l2norm_fwd_kernel2", ("q38_l2b", "q38_l2", "q38_norm")),
     "fused_gdn_gating": ("fused_gdn_gating_kernel", ("q38_gating",)),
@@ -27,9 +27,12 @@ KERNELS = {
 ARMS = ("baseline", "candidate")
 
 
-def profile_cases(operator):
+PREFILL = ('prefill_t3969', 'prefill_t4096', 'prefill_t8064')
+
+
+def profile_cases(operator, prefill=False):
     if operator == "split_qkv_rmsnorm_mrope":
-        return ("decode_bs1", "decode_bs32")
+        return ("decode_bs1", "decode_bs32") + (PREFILL if prefill else ())
     if operator == "add_rms_norm":
         return ("rows513", "rows5248", "rows8064")
     return ("bs1", "bs32")
@@ -131,12 +134,17 @@ def _arm_stats(blocks, labels):
             matches.add(label)
             durations.append(us)
             for key, values in ratios.items():
-                try:
-                    value = float(row[_key(key)])
-                except (KeyError, ValueError):
-                    continue
-                if math.isfinite(value) and value >= 0:
-                    values.append(value)
+                # Prefer the 910's AI Vector counter. Older exports omit the
+                # prefix. Both formats can contain fractions or explicit %.
+                for column in ("aiv" + _key(key), _key(key)):
+                    raw = row.get(column, "")
+                    try:
+                        value = float(raw[:-1]) / 100 if raw.endswith("%") else float(raw)
+                    except ValueError:
+                        continue
+                    if math.isfinite(value) and 0 <= value <= 1:
+                        values.append(value)
+                        break
         if sum(durations) <= 0:
             names = [name for _, name, _, _ in block]
             raise ValueError(f"expected {labels} in sample, got {names}")
@@ -165,7 +173,10 @@ def parse_csv(path, operator, cases, samples):
     result = {}
     for case in cases:
         result[case] = {}
-        for arm, labels in zip(ARMS, [(native,), trial]):
+        selected = trial
+        if operator == "split_qkv_rmsnorm_mrope":
+            selected = (trial[int(case in PREFILL)],)
+        for arm, labels in zip(ARMS, [(native,), selected]):
             result[case][arm] = _arm_stats(blocks[:samples], labels)
             del blocks[:samples]
     return result

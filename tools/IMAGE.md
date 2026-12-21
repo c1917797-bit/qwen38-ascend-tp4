@@ -1,7 +1,7 @@
 # 为 TP4 实验准备正式镜像
 
 [exact-image-python](exact-image-python) 是可单独安装的 Bash 包装器，供
-[构建脚本](../build.sh) 生成的运行目录和 [实验入口](../execute-fast.py) 使用。
+[构建脚本](../build.sh) 生成的运行目录和 [实验入口](../runtime/vllm_ascend/execute-fast.py) 使用。
 以下命令从本仓库根目录执行。使用有权使用的正式镜像，先在本地记录镜像摘要、
 目标平台与驱动版本。仓库不提供镜像、权重、驱动或凭据。
 

@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Decode-only QKV fixtures. Both paths start with a rotary table and positions."""
+"""Decode takes positions and a rotary table. Prefill takes pre-gathered cos/sin."""
+
+from pathlib import Path
+import os
 
 from common.op_cases import Case, compare, native_module
 
@@ -79,3 +82,35 @@ def cases():
     native = torch.ops.vllm.triton_split_qkv_rmsnorm_mrope
     for tokens in (1, 32):
         yield _case(torch, adapter, native, tokens)
+
+    bridge = Path(os.environ["OP_RUNTIME"]) / "q38fix.so"
+    if bridge.is_file():
+        torch.ops.load_library(str(bridge))
+        for tokens in (3969, 4096, 8064):
+            yield _prefill(torch, native, tokens)
+
+
+def _prefill(torch, native, n):
+    gen = torch.Generator(device="cpu").manual_seed(920000 + n)
+
+    def rand(*shape):
+        return torch.randn(*shape, generator=gen, device="cpu")
+
+    angles = rand(3, n, 32) * 7
+    values = (rand(n, 3584), 1 + .18 * rand(256), 1 + .18 * rand(256),
+              torch.cat((angles.cos(), angles.sin()), dim=-1))
+    inputs = tuple(t.bfloat16() for t in values)
+    args = tuple(t.npu() for t in inputs)
+
+    def baseline():
+        return native(*args, 6, 1, 256, 1e-6, [11, 11, 10], True, 64, None, None, True)
+
+    def candidate():
+        return torch.ops.q38fix.fused(*args)
+
+    def check():
+        stats = compare(baseline(), candidate())
+        compare(inputs, args)
+        return dict(stats, input_mutations=0)
+
+    return Case(f"prefill_t{n}", baseline, candidate, check)

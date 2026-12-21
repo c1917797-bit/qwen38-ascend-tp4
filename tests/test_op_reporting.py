@@ -63,6 +63,28 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(data["candidate"]["pipe_p50"], {"vec_ratio": .3})
         self.assertEqual(data, self.parse(self.rows, "kernel_name,task_start(us),task_time(us),vec_ratio"))
 
+    def test_aiv_counters_preferred_and_percent_normalized(self):
+        header = ("Op Name,Task Start Time(us),Task Duration(us),vec_ratio,"
+                  "aiv_vec_ratio,aiv_mte2_ratio,aiv_mte3_ratio")
+        rows = self.rows.copy()
+        rows[2] += ",0.2395,19.8%,3.35 %"
+        rows[4] += ",0%,1,100%"
+        data = self.parse(rows, header)
+        self.assertEqual(data["baseline"]["pipe_p50"],
+                         {"vec_ratio": .2395, "mte2_ratio": .198, "mte3_ratio": .0335})
+        self.assertEqual(data["candidate"]["pipe_p50"],
+                         {"vec_ratio": 0, "mte2_ratio": 1, "mte3_ratio": 1})
+
+    def test_invalid_ratios_do_not_contaminate_median(self):
+        header = ("Op Name,Task Start Time(us),Task Duration(us),vec_ratio,"
+                  "aiv_vec_ratio,aiv_mte2_ratio,aiv_mte3_ratio")
+        rows = self.rows.copy()
+        rows[2] = "split_qkv_rmsnorm_mrope_kernel,4,3,7%,N/A,inf,1%%"
+        rows[4] = "q38_qkv,9,2,,nan,-0.01,101%"
+        data = self.parse(rows, header)
+        self.assertEqual(data["baseline"]["pipe_p50"], {"vec_ratio": .07})
+        self.assertEqual(data["candidate"]["pipe_p50"], {})
+
     def test_incomplete_or_corrupt_samples(self):
         for rows in [self.rows[:-1], self.rows[:4] + self.rows[5:],
                      [s.replace("q38_qkv", "q38_norm") for s in self.rows],
