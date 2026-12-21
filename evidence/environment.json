@@ -1,0 +1,67 @@
+{
+  "model": "Qwen3.8-27B",
+  "model_revision": "unknown",
+  "model_config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+  "weight_index_sha256": "77042094076611b69791a610065f28b7013b8c621795fa86ddccc8bac7d1b9df",
+  "tokenizer_revision": "unknown",
+  "tokenizer_json_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "dtype_or_quantization": "BF16",
+  "image_manifest_sha256": "61584d790fa3668e7c43f0eb50a3e3a86d94b3eed15bce5ac82391ed383df229",
+  "framework_versions": {
+    "os": "openEuler 24.03 LTS-SP3 aarch64",
+    "gxx": "12.3.1",
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0.post7",
+    "vllm": "0.30.0",
+    "vllm_ascend": "0.30.0",
+    "cannbot_master": "3ed28649926e25b3ff425b049334026ec2a64d92",
+    "executor": "CannBot workflow-orchestrator with Codex Desktop task bridge"
+  },
+  "cann_driver_firmware": {
+    "cann": "9.2.1",
+    "driver": "25.5.0",
+    "firmware": "unknown"
+  },
+  "hardware_topology": {
+    "soc": "Ascend910B4",
+    "links": "HCCS",
+    "count": 4
+  },
+  "runtime_topology": {
+    "tp": 4,
+    "chunked_prefill": true,
+    "async_scheduling": false,
+    "speculative": false,
+    "max_num_batched_tokens": 8064
+  },
+  "preflight": {
+    "guard": "92e726849eda166dcf6e3c26be2064120c79d48edbd9f07090d27ef8489a42ab",
+    "workers": 4,
+    "qkv_calls_including_startup": 8256,
+    "qkv_elements_including_startup": 4256759808,
+    "qkv_bit_mismatches": 0,
+    "check_tokens": 2112,
+    "native_repeat_tokens": 4224,
+    "token_mismatches": 0,
+    "admissions_released": 5
+  },
+  "probes": [
+    {
+      "cases": 12,
+      "elements": 46824960,
+      "bit_mismatches": 0
+    },
+    {
+      "cases": 111,
+      "elements": 66497536,
+      "bit_mismatches": 0
+    }
+  ],
+  "operators": {
+    "upstream": "https://gitcode.com/cann/ops-transformer",
+    "commit": "db36b2181ed0a6d11096d94adf8709572035e81c",
+    "qkv_device_object_sha256": "f8ebef9264c2c4b27e769503260f5d25fbd9c8632e50dd5a582371661cb865ae"
+  },
+  "scope": "Recorded engine versions for the timed run. The standalone image launcher is provided separately. Regenerate preflight evidence on every rebuild."
+}

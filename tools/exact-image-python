@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# Install next to rootfs/. The scheduler owns device selection and driver mounts.
+set -euo pipefail
+runtime=${Q38_RUNTIME:-$(cd -- "$(dirname -- "$0")" && pwd -P)}
+[[ "$runtime" == /* && "$runtime" != *:* ]] || {
+    echo "Q38_RUNTIME must be an absolute path without a colon" >&2
+    exit 2
+}
+prefix="$runtime/rootfs/usr/local/python3.12.16"
+python="$prefix/bin/python3.12"
+[[ -x "$python" ]] || { echo "Missing executable $python" >&2; exit 2; }
+
+# The bootstrap must not execute sitecustomize or consume the caller's stdin.
+# An optional native-libs directory can hold image-specific SONAMEs.
+libs="$prefix/lib"
+if [[ -d "$runtime/native-libs" ]]; then libs="$libs:$runtime/native-libs"; fi
+export LD_LIBRARY_PATH="$libs${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+bootstrap=$(cat <<'PY'
+import importlib.metadata as metadata
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import sys
+
+PINS = {
+    "torch": "2.10.0+cpu",
+    "torch-npu": "2.10.0.post7",
+    "vllm": "0.30.0+empty",
+    "vllm-ascend": "0.30.0",
+}
+
+
+def verify_versions(system, machine, python_version, packages):
+    if system != "Linux" or machine not in ("aarch64", "arm64"):
+        raise SystemExit("Expected Linux aarch64")
+    if tuple(python_version) != (3, 12, 16):
+        raise SystemExit(f"Expected CPython 3.12.16, found {python_version}")
+    found = {}
+    for name, version in packages:
+        key = re.sub(r"[-_.]+", "-", name.lower())
+        if key in PINS:
+            if key in found:
+                raise SystemExit(f"Duplicate distribution {key}")
+            found[key] = version
+    for key, expected in PINS.items():
+        if found.get(key) != expected:
+            raise SystemExit(f"Expected {key} {expected}, found {found.get(key, 'missing')}")
+    return found
+
+
+def require_files(root, paths):
+    base = root.resolve(strict=True)
+    for path in paths:
+        if not path.is_file() or not path.resolve().is_relative_to(base):
+            raise SystemExit(f"Missing file or link outside image: {path}")
+
+
+def environment(original, runtime, prefix, site, cann):
+    env = original.copy()
+    arch = cann / "aarch64-linux"
+    tbe = cann / "opp/built-in/op_impl/ai_core/tbe"
+    fla = site / "fla_npu/opp/vendors/fla_npu_transformer"
+    env.update(Q38_RUNTIME=str(runtime), PYTHONHOME=str(prefix), PYTHONNOUSERSITE="1",
+               ASCEND_HOME_PATH=str(cann), ASCEND_TOOLKIT_HOME=str(cann),
+               ASCEND_CANN_PACKAGE_PATH=str(cann), ASCEND_AICPU_PATH=str(cann),
+               ASCEND_OPP_PATH=str(cann / "opp"), TBE_IMPL_PATH=str(tbe))
+
+    def extend(key, paths, *, append=False):
+        values = [str(p) for p in paths if p.is_dir()]
+        if not values:
+            return
+        current = [original[key]] if original.get(key) else []
+        env[key] = os.pathsep.join(current + values if append else values + current)
+
+    extend("PATH", [prefix / "bin", cann / "bin", cann / "tools/bisheng_compiler/bin",
+                    cann / "tools/ccec_compiler/bin"])
+    extend("LD_LIBRARY_PATH", [cann / "lib64", arch / "lib64", cann / "lib64/plugin/opskernel",
+                               cann / "lib64/plugin/nnengine", cann / "tools/bisheng_compiler/lib",
+                               site / "torch/lib", site / "torch_npu/lib", fla / "op_api/lib"])
+    # Keep env_six or fastenv first. The worker import hook must survive re-exec.
+    workspace = runtime / "rootfs/vllm-workspace"
+    extend("PYTHONPATH", [workspace / "vllm", workspace / "vllm-ascend",
+                          cann / "python/site-packages", tbe], append=True)
+    extend("ASCEND_CUSTOM_OPP_PATH", [fla, fla / "op_api/lib"], append=True)
+    return env
+
+
+def main(runtime, args):
+    root = runtime / "rootfs"
+    prefix = root / "usr/local/python3.12.16"
+    python = prefix / "bin/python3.12"
+    site = prefix / "lib/python3.12/site-packages"
+    cann = root / "usr/local/Ascend/cann-9.2.1"
+    require_files(root, [python, cann / "tools/bisheng_compiler/bin/bisheng",
+                         cann / "tools/bisheng_compiler/bin/ld.lld",
+                         cann / "aarch64-linux/lib64/libascendcl.so",
+                         site / "torch/lib/libtorch_cpu.so", site / "torch_npu/lib/libtorch_npu.so"])
+    versions = verify_versions(platform.system(), platform.machine(), sys.version_info[:3],
+                               ((d.metadata.get("Name", ""), d.version)
+                                for d in metadata.distributions(path=[str(site)])))
+    env = environment(os.environ, runtime, prefix, site, cann)
+    search = [str(site), *env.get("PYTHONPATH", "").split(os.pathsep)]
+    for module in ("vllm", "vllm_ascend"):
+        if not any((Path(d) / module / "__init__.py").is_file()
+                   and (Path(d) / module).resolve().is_relative_to(root.resolve()) for d in search if d):
+            raise SystemExit(f"Missing {module} source under the image root")
+    if args == ["--check-image"]:
+        print(json.dumps({"arch": platform.machine(), "python": platform.python_version(),
+                          "cann_directory": cann.name, "distributions": versions}, sort_keys=True))
+        return
+    os.execve(str(python), [str(python), *args], env)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]), sys.argv[2:])
+PY
+)
+exec "$python" -I -S -B -c "$bootstrap" "$runtime" "$@"

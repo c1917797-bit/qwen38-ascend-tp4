@@ -1,0 +1,3 @@
+* text=auto eol=lf
+evidence/** -text
+evidence/reference/q38fastdispatch.py -text -diff

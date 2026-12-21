@@ -1,0 +1,1 @@
+{"batch": 32, "output_digest": "a50f158cd70ff7cef5270f1b940b0c05038803ed5316fc04c616fe75e04f9ee2", "prompt_digest": "46f73cc22defba631b97b27b48cc66efb1ed9db8cbdcfa5abddfc530aa0e49bc", "samples": 512, "source": "native_eager"}
