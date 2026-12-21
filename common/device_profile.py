@@ -10,6 +10,8 @@ import os
 import re
 import statistics
 import subprocess
+import sys
+import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -128,7 +130,7 @@ def _arm_stats(blocks, labels):
     for block in blocks:
         durations = []
         for _, name, us, row in block:
-            label = next((s for s in labels if _key(s) in _key(name)), None)
+            label = next((s for s in sorted(labels, key=len, reverse=True) if _key(s) in _key(name)), None)
             if label is None:
                 continue
             matches.add(label)
@@ -188,7 +190,12 @@ def export(path, operator, cases, samples):
     tool = Path(os.environ["ASCEND_HOME_PATH"]) / "tools/profiler/bin/msprof"
     env = dict(os.environ, PATH=str(tool.parent) + os.pathsep + os.environ["PATH"])
     log = path / "export.log"
-    with log.open("ab") as fp:
+    # The unpacked image may have absolute python3 symlinks into the container.
+    # msprof forks python3 by name. Keep the executable and PYTHONHOME paired.
+    with tempfile.TemporaryDirectory(prefix="python-", dir=path) as tmp, log.open("ab") as fp:
+        for name in ("python", "python3"):
+            (Path(tmp) / name).symlink_to(sys.executable)
+        env["PATH"] = tmp + os.pathsep + env["PATH"]
         cmd = [str(tool), "--export=on", "--output=" + str(prof)]
         if subprocess.run(cmd, env=env, stdout=fp, stderr=subprocess.STDOUT).returncode:
             raise RuntimeError(f"msprof export failed, see {log}")

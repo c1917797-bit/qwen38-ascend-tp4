@@ -1,0 +1,97 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "scatter_ssm_states",
+  "runtime_sha256": "bd30cc1ad040540e761ab3fd6808762d76b2f94ca7e2e7f63109380c063e9fc2",
+  "tests_sha256": "c266eb1b6ce41f87073044d6b482f40128ca19f4b44d93087faad64ab126c91e",
+  "samples": 12,
+  "warmup": 4,
+  "checks": {
+    "bs1": {
+      "elements": 1180416,
+      "bit_mismatches": 0,
+      "written_elements": 196608,
+      "output_guard_errors": 0,
+      "guard_elements": 983808
+    },
+    "bs32": {
+      "elements": 7279232,
+      "bit_mismatches": 0,
+      "written_elements": 6291456,
+      "output_guard_errors": 0,
+      "guard_elements": 987776
+    }
+  },
+  "mode": "profile",
+  "cases": {
+    "bs1": {
+      "baseline": {
+        "kernels": [
+          "_scatter_ssm_states_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 4.7,
+        "kernel_sum_p50_us": 4.7,
+        "pipe_p50": {
+          "vec_ratio": 0.035,
+          "mte2_ratio": 0.2,
+          "mte3_ratio": 0.268
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_state"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 4.05,
+        "kernel_sum_p50_us": 4.05,
+        "pipe_p50": {
+          "vec_ratio": 0.043,
+          "mte2_ratio": 0.086,
+          "mte3_ratio": 0.102
+        }
+      }
+    },
+    "bs32": {
+      "baseline": {
+        "kernels": [
+          "_scatter_ssm_states_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 28.85,
+        "kernel_sum_p50_us": 28.85,
+        "pipe_p50": {
+          "vec_ratio": 0.1295,
+          "mte2_ratio": 0.802,
+          "mte3_ratio": 0.89
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_state"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 16.17,
+        "kernel_sum_p50_us": 16.17,
+        "pipe_p50": {
+          "vec_ratio": 0.185,
+          "mte2_ratio": 0.3825,
+          "mte3_ratio": 0.79
+        }
+      }
+    }
+  },
+  "source": "op_summary",
+  "csv_sha256": "8a27cabd6fbb4bfd4155daf29512c1fe369ee67b30fafe2f8fcac35f52e26447"
+}

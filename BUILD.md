@@ -4,17 +4,21 @@
 vLLM-Ascend 0.30.0 正式镜像内的 CANN 9.2.1。构建不会加载模型、启动推理、
 安装全局 OPP 或修改镜像。桥接库只在实验进程显式加载后生效。
 
+单独开发或测试一个算子可从[算子索引](README.md#单算子验证)进入。该方式按目标选取编译单元，默认无需预填充的上游代码、模型权重或 TP4。以下流程面向整模。
+
 ## 来源与边界
+
+源码按算子归档，表中目录名指构建后的相对路径。[路径表](common/layout.json)把逻辑文件映射到仓内源码，[构建清单](common/model.sha256)锁定完整的 89 个文件。构建先在临时目录逐个核对 SHA-256并复制，再执行[模型编译脚本](scripts/compile_model.sh)。这样可保持验证程序的相对导入、设备对象名称和历史记录中的文件标识。
 
 | 目录 | 来源、用途与构建产物 |
 |---|---|
-| [ascend](ascend/) | 13 个 C++ 文件在 v20 至 v23 的留档中逐字相同。五个 Python 适配器取自 v30。共生成 11 个向量核对象，含 `norm_tiled.cpp → obj/norm.o`、`state_v2.cpp → obj/state.o`。十个入口由 `q38v17.so` 分发，图输入绑定单独使用 `q38bind.so` 和 `obj/bind.o`。 |
-| [fix](fix/) | v13 至 v17 留档中相同的预填充 QKV 源码与桥。非整批尾段也使用这条路径。`q38fix.so` 内嵌七块 QKV 对象。整批宽度的解码前缀另走 `ascend/qkv.cpp`。 |
-| [stage_norm](stage_norm/) | v22 D 对照的单行 AddRMSNorm，注册为 `q38add5120`。 |
-| [norm23](norm23/) 与 [n40](n40/) | 两个版本共享同一份双行设备映像，各自编译主机桥。`q38wide5120` 对 1280、2560 行调度 40 个向量核，常规路径使用 `q38ahead5120`。 |
-| [norm30](norm30/) | `q38pair30` 将残差与归一化输出分开，延迟对应搬运等待。stable30 只在 5248 行、模式 2 选用它，短行及其他长度仍按原策略调度。 |
+| [ascend](common/bridge/) | 13 个 C++ 文件在 v20 至 v23 的留档中逐字相同。五个 Python 适配器取自 v30。共生成 11 个向量核对象，含 `norm_tiled.cpp → obj/norm.o`、`state_v2.cpp → obj/state.o`。十个入口由 `q38v17.so` 分发，图输入绑定单独使用 `q38bind.so` 和 `obj/bind.o`。 |
+| [fix](operators/split_qkv_rmsnorm_mrope/) | v13 至 v17 留档中相同的预填充 QKV 源码与桥。非整批尾段也使用这条路径。`q38fix.so` 内嵌七块 QKV 对象。整批宽度的解码前缀另走 `ascend/qkv.cpp`。 |
+| [stage_norm](operators/add_rms_norm/variants/stage_norm/) | v22 D 对照的单行 AddRMSNorm，注册为 `q38add5120`。 |
+| [norm23](operators/add_rms_norm/variants/norm23/) 与 [n40](operators/add_rms_norm/variants/n40/) | 两个版本共享同一份双行设备映像，各自编译主机桥。`q38wide5120` 对 1280、2560 行调度 40 个向量核，常规路径使用 `q38ahead5120`。 |
+| [norm30](operators/add_rms_norm/) | `q38pair30` 将残差与归一化输出分开，延迟对应搬运等待。stable30 只在 5248 行、模式 2 选用它，短行及其他长度仍按原策略调度。 |
 
-[源码清单](ascend/sources.sha256)覆盖 34 个内核、桥、适配器和测试文件。33 个文件
+[源码清单](common/model-sources.sha256)覆盖 34 个内核、桥、适配器和测试文件。33 个文件
 逐字保留。仅给 `fix/launch.cpp` 去掉了文件末尾多余的一个换行字节，原文件 SHA-256
 为 `1c1c4f75d6eaac570325a5a0cf544e30a47bd0b2725dc78303390d42d5ec7ba6`。
 v30 四组确认记录中，11 个公共设备对象及三个公共桥的摘要与 v20 至 v23 的记录相同。
@@ -27,7 +31,7 @@ v30 四组确认记录中，11 个公共设备对象及三个公共桥的摘要�
 
 ```bash
 bash build.sh --check
-python3 -B norm30/test_pair30.py -v
+python3 -B operators/add_rms_norm/tests/test_contract.py -v
 ```
 
 配置下述任一 QKV 来源后，再运行一次 `bash build.sh --check`。本地源码模式会从
@@ -39,7 +43,7 @@ Git 对象库读取固定提交，在内存中验证主机补丁和头文件。�
 使用 Linux aarch64、Bash、Git、GNU coreutils、tar、CMake、支持 C++17 的 g++ 和
 binutils。镜像解包根下需有 `rootfs/usr/local/Ascend/cann-9.2.1`、
 `rootfs/usr/local/python3.12.16`，包含 bisheng、ld.lld、Torch 与 torch_npu 开发文件。
-主机桥使用 `_GLIBCXX_USE_CXX11_ABI=1`。用完整 Git 工作树运行，构建只复制已跟踪的
+主机桥使用 `_GLIBCXX_USE_CXX11_ABI=1`。用完整 Git 工作树运行，构建只按清单复制经过校验的
 项目代码和许可文件。以下路径为示例，请使用本机绝对路径，避免空格和特殊字符。
 
 ```bash
@@ -59,7 +63,7 @@ sha256sum --strict -c ../artifacts.sha256
 上游构建所需的依赖和工具不随本项目分发。受限环境应在禁网构建环境中使用完整依赖。
 源码方式须准备第三方依赖，实际使用的对象始终由完整 SHA-256 验收。
 
-[主机补丁](fix/qkv_opp.py)在临时导出中复用 v12 的 6Q/1KV 形状和 tiling 条件，
+[主机补丁](operators/split_qkv_rmsnorm_mrope/op_host/qkv_opp.py)在临时导出中复用 v12 的 6Q/1KV 形状和 tiling 条件，
 直接放入最终的 `split_qkv_rmsnorm_mrope.cpp`。按
 `--pkg --experimental --soc=ascend910b --ops=split_qkv_rmsnorm_mrope`
 构建，OPP 只解包到构建根。只有七块对象 SHA-256 为
@@ -84,7 +88,7 @@ bash reproduce.sh build
 
 ```bash
 cd "$Q38_BUILD_ROOT/runtime"
-python3 -B norm30/probe30.py 0 --rows 539 1280 2560 5248 8064 --output-dir results/probe30
+"$Q38_RUNTIME/exact-image-python" -B norm30/probe30.py 0 --rows 539 1280 2560 5248 8064 --output-dir results/probe30
 ```
 
 探针首次与末次检查均要求归一化结果、残差、保护区和三个输入的错误数为零。它用

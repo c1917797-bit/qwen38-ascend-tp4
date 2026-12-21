@@ -1,0 +1,27 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "add_rms_norm",
+  "runtime_sha256": "a3c4198d89948838f36d69b2e8a03ec6a3d857cfb716d3f90335916b67e0a491",
+  "tests_sha256": "0ad59381f9165da6d279a55c3d331302440e10e83d7e77df5138763df85904ff",
+  "mode": "accuracy",
+  "cases": {
+    "rows513": {
+      "elements": 5253120,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "rows5248": {
+      "elements": 53739520,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "rows8064": {
+      "elements": 82575360,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    }
+  }
+}

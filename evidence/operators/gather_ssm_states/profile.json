@@ -1,0 +1,95 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "gather_ssm_states",
+  "runtime_sha256": "d0c7f1b53dd2edf466f0c4386ca8f5a1b974676cec8296160eea29c71514a13f",
+  "tests_sha256": "876a7eed9b07a6916a757340082b1a727291b3729bda692f05c94cca3ba6eeac",
+  "samples": 12,
+  "warmup": 4,
+  "checks": {
+    "bs1": {
+      "elements": 196608,
+      "bit_mismatches": 0,
+      "disabled_slots": 1,
+      "output_guard_errors": 0
+    },
+    "bs32": {
+      "elements": 6291456,
+      "bit_mismatches": 0,
+      "disabled_slots": 16,
+      "output_guard_errors": 0
+    }
+  },
+  "mode": "profile",
+  "cases": {
+    "bs1": {
+      "baseline": {
+        "kernels": [
+          "_gather_ssm_states_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 4.880000000000001,
+        "kernel_sum_p50_us": 4.880000000000001,
+        "pipe_p50": {
+          "vec_ratio": 0.0335,
+          "mte2_ratio": 0.1805,
+          "mte3_ratio": 0.23
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_state"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 4.14,
+        "kernel_sum_p50_us": 4.14,
+        "pipe_p50": {
+          "vec_ratio": 0.034,
+          "mte2_ratio": 0.106,
+          "mte3_ratio": 0.07
+        }
+      }
+    },
+    "bs32": {
+      "baseline": {
+        "kernels": [
+          "_gather_ssm_states_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 26.86,
+        "kernel_sum_p50_us": 26.86,
+        "pipe_p50": {
+          "vec_ratio": 0.141,
+          "mte2_ratio": 0.8314999999999999,
+          "mte3_ratio": 0.8725
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_state"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 14.18,
+        "kernel_sum_p50_us": 14.18,
+        "pipe_p50": {
+          "vec_ratio": 0.1755,
+          "mte2_ratio": 0.777,
+          "mte3_ratio": 0.5435000000000001
+        }
+      }
+    }
+  },
+  "source": "op_summary",
+  "csv_sha256": "58e77424c2ab2b508307e33dcaceb523d3bd960bca3918573ef5d87c831fa12c"
+}

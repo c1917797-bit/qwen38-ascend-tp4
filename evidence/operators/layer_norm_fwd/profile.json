@@ -1,0 +1,95 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "layer_norm_fwd",
+  "runtime_sha256": "99c7ae73588d6775b440957547bf52bd324e47574b8c951699ea2d92713a9ef7",
+  "tests_sha256": "d2ffb2a2e8f7405d9c38f718911ed4bb25599482fb067080e4bab3baaa78d3fa",
+  "samples": 12,
+  "warmup": 4,
+  "checks": {
+    "bs1": {
+      "elements": 1548,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "bs32": {
+      "elements": 49536,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    }
+  },
+  "mode": "profile",
+  "cases": {
+    "bs1": {
+      "baseline": {
+        "kernels": [
+          "_layer_norm_fwd_1pass_kernel_npu"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 4.12,
+        "kernel_sum_p50_us": 4.12,
+        "pipe_p50": {
+          "vec_ratio": 0.705,
+          "mte2_ratio": 0.1265,
+          "mte3_ratio": 0.07
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_norm"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 1.74,
+        "kernel_sum_p50_us": 1.74,
+        "pipe_p50": {
+          "vec_ratio": 0.3745,
+          "mte2_ratio": 0.127,
+          "mte3_ratio": 0.121
+        }
+      }
+    },
+    "bs32": {
+      "baseline": {
+        "kernels": [
+          "_layer_norm_fwd_1pass_kernel_npu"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 4.32,
+        "kernel_sum_p50_us": 4.32,
+        "pipe_p50": {
+          "vec_ratio": 0.695,
+          "mte2_ratio": 0.123,
+          "mte3_ratio": 0.0895
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_norm"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 3.2,
+        "kernel_sum_p50_us": 3.2,
+        "pipe_p50": {
+          "vec_ratio": 0.332,
+          "mte2_ratio": 0.093,
+          "mte3_ratio": 0.077
+        }
+      }
+    }
+  },
+  "source": "op_summary",
+  "csv_sha256": "22b43f0f556fd0563b83fb51225747567f8807668dc4cc624784061f56990192"
+}

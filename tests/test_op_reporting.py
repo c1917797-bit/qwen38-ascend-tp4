@@ -132,10 +132,20 @@ class PublisherTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.collect(roots + roots[:1])
 
+    def test_distinguish_prefill_from_decode(self):
+        op = "split_qkv_rmsnorm_mrope"
+        a, b, p = self.receipts(op)
+        p["cases"]["decode_bs1"]["candidate"]["kernels"] = [prof.KERNELS[op][1][1]]
+        with self.assertRaisesRegex(ValueError, "wrong QKV path"):
+            report.summarize(op, a, b, p)
+
     def test_reject_incomplete_or_mixed_runs(self):
         op = "l2norm_fwd"
         for mutate in [
             lambda a, b, p: a["cases"]["bs1"].update(bit_mismatches=1),
+            lambda a, b, p: a["cases"]["bs1"].update(output_guard_errors=1),
+            lambda a, b, p: a["cases"]["bs1"].update(input_mutations=1),
+            lambda a, b, p: p["cases"]["bs1"]["candidate"].update(pipe_p50={"vec_ratio": 1.1}),
             lambda a, b, p: b.update(runtime_sha256="a" * 64),
             lambda a, b, p: p.update(tests_sha256="e" * 64),
             lambda a, b, p: p["cases"].pop("bs32"),

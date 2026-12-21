@@ -2,7 +2,48 @@
 
 四卡长输入推理的 Ascend C 算子、PyTorch 桥、GDN 图回放与跨层通信重叠实验。包含独立验证程序和两次运行的脱敏记录。无需原开发环境的账号、调度器或其他代码仓库即可复核已发布的性能数据。
 
-## 用一条命令复算
+## 单算子验证
+
+采用 Ascend C 设备核直调与 PyTorch 桥。每个目录含独立构建入口、接口约束、原生对照、示例、负例、逐位检查、配对计时和 msprof 分析。需要 Linux aarch64、CANN 9.2.1、vLLM-Ascend 0.30.0 [正式镜像](tools/IMAGE.md) 和一张 910B4。单算子验证无需整模权重。
+
+|算子|原生对照|设备实现|测量记录|
+|---|---|---|---|
+|[QKV 拆分、RMSNorm 和 MRoPE](operators/split_qkv_rmsnorm_mrope/)|`split_qkv_rmsnorm_mrope_kernel`|`q38_qkv`|[性能与 msprof](operators/split_qkv_rmsnorm_mrope/profiling/README.md)|
+|[逐头 L2Norm](operators/l2norm_fwd/)|`l2norm_fwd_kernel2`|`q38_l2b / q38_l2 / q38_norm`|[性能与 msprof](operators/l2norm_fwd/profiling/README.md)|
+|[GDN 门控](operators/fused_gdn_gating/)|`fused_gdn_gating_kernel`|`q38_gating`|[性能与 msprof](operators/fused_gdn_gating/profiling/README.md)|
+|[SSM 状态读取](operators/gather_ssm_states/)|`_gather_ssm_states_kernel`|`q38_state`|[性能与 msprof](operators/gather_ssm_states/profiling/README.md)|
+|[SSM 状态回写](operators/scatter_ssm_states/)|`_scatter_ssm_states_kernel`|`q38_state`|[性能与 msprof](operators/scatter_ssm_states/profiling/README.md)|
+|[门控 RMSNorm](operators/layer_norm_fwd/)|`_layer_norm_fwd_1pass_kernel_npu`|`q38_norm`|[性能与 msprof](operators/layer_norm_fwd/profiling/README.md)|
+|[批量设备拷贝](operators/batch_memcpy/)|`batch_memcpy_kernel`|`q38_memcpyb`|[性能与 msprof](operators/batch_memcpy/profiling/README.md)|
+|[残差相加与 RMSNorm](operators/add_rms_norm/)|`npu_add_rms_norm_bias`|`q38_pair30`|[性能与 msprof](operators/add_rms_norm/profiling/README.md)|
+
+以 L2Norm 为例，从仓库根执行。下列验证命令在调度器已分配一张设备后使用。
+
+```bash
+export Q38_RUNTIME=/var/tmp/q38-image-01
+work=$(mktemp -d /var/tmp/q38-op-XXXXXXXX)
+export OP_BUILD_ROOT=$work/build OP_RESULTS=$work/results
+op=operators/l2norm_fwd
+bash "$op/build.sh"
+bash "$op/run.sh" example
+bash "$op/run.sh" all
+python3 -I -B common/report.py "$OP_RESULTS" --operator l2norm_fwd \
+  --out "$work/result.json" --markdown "$work/result.md"
+```
+
+本次在 910B4 完成 42 个独立用例，输出逐位差异为零。41 个用例的调用中位时延下降。[AddRMSNorm 的 513 行分支](operators/add_rms_norm/profiling/README.md)慢了 9.70%，整模只在 5248 行且模式 2 时选用这一版本。独立报告覆盖解码、预填充和状态读写。BS32 批量拷贝采用按实际段数与大小合成的地址序列。所有降幅均按各用例的原生对照计算。
+
+普通电脑用 Python 标准库即可复核[独立测量记录](evidence/operators/)，包括 20 组 msprof 采样摘要。汇总脚本可以在新路径重新生成完整性能表。
+
+```bash
+python3 -I -B benchmarks/operator/verify.py
+out=$(mktemp -d)
+python3 -I -B common/report.py evidence/operators --out "$out/ops.json" --markdown "$out/ops.md"
+```
+
+[测试方法与 CMake 用法](benchmarks/operator/README.md) · [整模构建说明](BUILD.md)
+
+## 离线复算历史整模记录
 
 普通电脑使用 Python 3.11 或 3.12 即可。只用标准库，无需安装 Torch 或连接设备。
 
@@ -21,7 +62,7 @@ Recorded token mismatches: 0 / 23,488
 
 用 `python -I -B verify.py --json` 查看每轮收益。脚本校验两份清单、被测源码、四个 rank 的记录、原生输出摘要和完整配对，然后用原始纳秒数重新判定。任一检查失败即以非零状态退出。离线检查只能核实记录的一致性。重新检验算子输出字节和实际设备性能需要运行下方的真机流程。
 
-## 实测结果
+## 历史整模实测结果
 
 单批同时提交，输入长度按每个请求计算，输出固定为每请求 16 个 token。计时覆盖 Prefill 和 Decode，不含装载模型、预热、图捕获、性能采样和 HTTP 传输。以下为同一引擎内交错配对的平均整批时延与吞吐收益。
 
@@ -36,7 +77,7 @@ Recorded token mismatches: 0 / 23,488
 
 每次生成使用相同输入和不同缓存盐。逐对检查 `10 × 对照纳秒 >= 13 × 候选纳秒`。汇总时分别累加两组用时，再计算 `对照总用时 / 候选总用时 - 1`。长序列验证记录覆盖 93,239,967,744 个 QKV BF16 元素，23,488 个对比 token 均与原生一致。输入由确定性 ID 生成器产生，未用问答质量集或在线服务做评测。
 
-[每轮原始时延 CSV](evidence/rebuild/pairs.csv) · [本轮汇总](evidence/rebuild/verification.json) · [本轮明细](evidence/rebuild/results/) · [独立历史参考](evidence/reference/results/)
+[每轮原始时延 CSV](evidence/rebuild/pairs.csv) · [历史重建汇总](evidence/rebuild/verification.json) · [历史重建明细](evidence/rebuild/results/) · [独立历史参考](evidence/reference/results/)
 
 ## 在自己的 910 上重跑
 
@@ -101,17 +142,22 @@ Q38_ENABLE=1 bash reproduce.sh matrix
 
 |目录或文件|内容|
 |---|---|
-|[ascend](ascend/) 与 [fix](fix/)|QKV、L2Norm、GDN Gating、SSM Gather/Scatter、门控 RMSNorm、批量拷贝及桥接|
-|[norm30](norm30/) 与 [ahead23.py](ahead23.py)|按实际行数选择 AddRMSNorm，提前执行下一层输入投影|
-|[cross_tp_fast.py](cross_tp_fast.py) 与 [pipe_flow.py](pipe_flow.py)|分段异步 SUM、跨层调度、限制在途尾段|
-|[gdn30.py](gdn30.py) 与 [tail24](tail24/)|按实际解码宽度回放，逐卡核对卷积和 SSM 状态|
-|[rebuild31-preflight](rebuild31-preflight/) 与 [bench](bench/)|生成本次桥的验证记录，交错运行并复算逐轮时延|
+|[operators](operators/)|八个独立算子的设备源码、桥接入口、参考实现、示例与验证|
+|[common](common/)|共享桥、状态读写内核、测试驱动与整模文件映射|
+|[fusion](fusion/)|GDN 融合、头部归一化和下游衔接|
+|[runtime/tp_overlap](runtime/tp_overlap/)|下一层输入投影、分段异步 SUM、跨层调度与尾段约束|
+|[runtime/graph_replay](runtime/graph_replay/)|输入绑定、按解码宽度回放，逐卡核对卷积和 SSM 状态|
+|[runtime/vllm_ascend](runtime/vllm_ascend/)|vLLM-Ascend 0.30.0 的进程内接入、分派及回退|
+|[benchmarks/preflight](benchmarks/preflight/) 与 [benchmarks/model](benchmarks/model/)|新桥精度预检、交错执行与整模逐轮验收|
+|[benchmarks/profiling](benchmarks/profiling/)|整模 msprof 和跨层时序分析|
 
 ## 离线回归测试
 
 ```bash
 python -I -B -m unittest discover -s tests -p "test_*.py" -v
 python -I -B tools/test_image.py -v
+# 另需 PyTorch，使用 CPU 模拟提交
+python -B -m unittest operators/*/tests/test_contract.py
 ```
 
 测试覆盖缺失 worker、单个元素位差、输出 token 变化、跨版本混用、缺轮及 1 ns 越界。测试使用脱敏记录与合成反例。

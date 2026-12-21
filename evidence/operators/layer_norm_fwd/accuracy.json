@@ -1,0 +1,39 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "layer_norm_fwd",
+  "runtime_sha256": "99c7ae73588d6775b440957547bf52bd324e47574b8c951699ea2d92713a9ef7",
+  "tests_sha256": "d2ffb2a2e8f7405d9c38f718911ed4bb25599482fb067080e4bab3baaa78d3fa",
+  "mode": "accuracy",
+  "cases": {
+    "bs1": {
+      "elements": 1548,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "bs32": {
+      "elements": 49536,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t31": {
+      "elements": 47988,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t128": {
+      "elements": 198144,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t3969": {
+      "elements": 6144012,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    }
+  }
+}

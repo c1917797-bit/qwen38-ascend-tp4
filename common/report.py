@@ -71,7 +71,7 @@ def _profile(ops, operator):
         for key in ("vec_ratio", "mte2_ratio", "mte3_ratio"):
             if key in d["pipe_p50"]:
                 v = d["pipe_p50"][key]
-                require(type(v) in (int, float) and math.isfinite(v) and v >= 0, "invalid ratio")
+                require(type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 1, "invalid ratio")
                 ratios[key] = v
         result[arm] = dict(kernels=names, tasks_per_call=counts, pipe_p50=ratios,
                            device_sum_p50_us=total, kernel_sum_p50_us=main)
@@ -101,10 +101,17 @@ def summarize(operator, accuracy, benchmark, profile):
         elements, bad = stats["elements"], stats["bit_mismatches"]
         require(type(elements) is int and elements > 0 and type(bad) is int and bad == 0,
                 f"{operator}/{name}: bit gate failed")
+        require(all(type(v) is int and v == 0 for k, v in stats.items()
+                    if k.endswith(("_errors", "_mismatches", "_mutations"))),
+                f"{operator}/{name}: guard or mutation check failed")
         result = dict(elements=elements, bit_mismatches=bad,
                       benchmark=_summary(benchmark["cases"][name]))
         if name in shapes:
             result["msprof"] = _profile(profile["cases"][name], operator)
+            if operator == "split_qkv_rmsnorm_mrope":
+                expected = prof.KERNELS[operator][1][int(name in prof.PREFILL)]
+                require(result["msprof"]["candidate"]["kernels"] == [expected],
+                        f"{name}: wrong QKV path")
         cases[name] = result
     return dict(runtime_sha256=accuracy["runtime_sha256"], tests_sha256=accuracy["tests_sha256"],
                 csv_sha256=_sha(profile["csv_sha256"]), source=profile["source"], cases=cases)

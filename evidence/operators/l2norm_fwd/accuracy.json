@@ -1,0 +1,51 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "l2norm_fwd",
+  "runtime_sha256": "da3dd2fa05adc4507892fdbb70e1623ee84894bec900f93880f21fd8ae01f7df",
+  "tests_sha256": "bd4482bc1903d65ea095ab127338d63a1f09d8092b047ce5d032d29c25e6568b",
+  "mode": "accuracy",
+  "cases": {
+    "bs1": {
+      "elements": 512,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "edge1": {
+      "elements": 512,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "bs32": {
+      "elements": 16384,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "edge32": {
+      "elements": 16384,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t31": {
+      "elements": 15872,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t128": {
+      "elements": 65536,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t3969": {
+      "elements": 2032128,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    }
+  }
+}

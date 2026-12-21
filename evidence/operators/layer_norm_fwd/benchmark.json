@@ -1,0 +1,394 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "layer_norm_fwd",
+  "runtime_sha256": "99c7ae73588d6775b440957547bf52bd324e47574b8c951699ea2d92713a9ef7",
+  "tests_sha256": "d2ffb2a2e8f7405d9c38f718911ed4bb25599482fb067080e4bab3baaa78d3fa",
+  "mode": "benchmark",
+  "cases": {
+    "bs1": {
+      "baseline": [
+        {
+          "submit_us": 148.325,
+          "sync_us": 150.854375
+        },
+        {
+          "submit_us": 146.49,
+          "sync_us": 148.11375
+        },
+        {
+          "submit_us": 139.5240625,
+          "sync_us": 141.3290625
+        },
+        {
+          "submit_us": 144.6571875,
+          "sync_us": 146.2415625
+        },
+        {
+          "submit_us": 143.685,
+          "sync_us": 145.300625
+        },
+        {
+          "submit_us": 143.9784375,
+          "sync_us": 145.581875
+        },
+        {
+          "submit_us": 144.3784375,
+          "sync_us": 145.9628125
+        },
+        {
+          "submit_us": 144.72375,
+          "sync_us": 146.3096875
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 49.7378125,
+          "sync_us": 51.528125
+        },
+        {
+          "submit_us": 54.8146875,
+          "sync_us": 64.2453125
+        },
+        {
+          "submit_us": 72.491875,
+          "sync_us": 74.553125
+        },
+        {
+          "submit_us": 69.8453125,
+          "sync_us": 71.475625
+        },
+        {
+          "submit_us": 70.9290625,
+          "sync_us": 72.7846875
+        },
+        {
+          "submit_us": 71.32,
+          "sync_us": 72.949375
+        },
+        {
+          "submit_us": 74.18,
+          "sync_us": 76.04125
+        },
+        {
+          "submit_us": 71.1946875,
+          "sync_us": 72.84125
+        }
+      ]
+    },
+    "bs32": {
+      "baseline": [
+        {
+          "submit_us": 169.21875,
+          "sync_us": 171.7296875
+        },
+        {
+          "submit_us": 168.775,
+          "sync_us": 171.1134375
+        },
+        {
+          "submit_us": 168.286875,
+          "sync_us": 170.58
+        },
+        {
+          "submit_us": 167.9121875,
+          "sync_us": 169.795
+        },
+        {
+          "submit_us": 165.8,
+          "sync_us": 168.2071875
+        },
+        {
+          "submit_us": 166.6271875,
+          "sync_us": 168.505625
+        },
+        {
+          "submit_us": 168.0375,
+          "sync_us": 170.016875
+        },
+        {
+          "submit_us": 167.71625,
+          "sync_us": 169.601875
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 75.7953125,
+          "sync_us": 78.4840625
+        },
+        {
+          "submit_us": 73.874375,
+          "sync_us": 76.46
+        },
+        {
+          "submit_us": 72.8615625,
+          "sync_us": 75.20375
+        },
+        {
+          "submit_us": 71.9125,
+          "sync_us": 74.130625
+        },
+        {
+          "submit_us": 73.5215625,
+          "sync_us": 75.6915625
+        },
+        {
+          "submit_us": 72.80125,
+          "sync_us": 74.9353125
+        },
+        {
+          "submit_us": 74.2053125,
+          "sync_us": 76.1784375
+        },
+        {
+          "submit_us": 71.2184375,
+          "sync_us": 73.3375
+        }
+      ]
+    },
+    "t31": {
+      "baseline": [
+        {
+          "submit_us": 167.3046875,
+          "sync_us": 169.2421875
+        },
+        {
+          "submit_us": 165.0003125,
+          "sync_us": 166.8509375
+        },
+        {
+          "submit_us": 164.35875,
+          "sync_us": 166.178125
+        },
+        {
+          "submit_us": 166.0825,
+          "sync_us": 167.9321875
+        },
+        {
+          "submit_us": 164.4184375,
+          "sync_us": 166.26375
+        },
+        {
+          "submit_us": 165.8934375,
+          "sync_us": 167.749375
+        },
+        {
+          "submit_us": 164.0434375,
+          "sync_us": 165.861875
+        },
+        {
+          "submit_us": 164.8434375,
+          "sync_us": 166.6890625
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 56.43875,
+          "sync_us": 58.461875
+        },
+        {
+          "submit_us": 55.774375,
+          "sync_us": 57.7259375
+        },
+        {
+          "submit_us": 55.350625,
+          "sync_us": 57.34125
+        },
+        {
+          "submit_us": 54.7578125,
+          "sync_us": 56.70875
+        },
+        {
+          "submit_us": 54.6025,
+          "sync_us": 56.665625
+        },
+        {
+          "submit_us": 53.59875,
+          "sync_us": 55.551875
+        },
+        {
+          "submit_us": 55.1521875,
+          "sync_us": 57.1221875
+        },
+        {
+          "submit_us": 54.309375,
+          "sync_us": 56.2584375
+        }
+      ]
+    },
+    "t128": {
+      "baseline": [
+        {
+          "submit_us": 165.9946875,
+          "sync_us": 167.95125
+        },
+        {
+          "submit_us": 166.790625,
+          "sync_us": 168.6946875
+        },
+        {
+          "submit_us": 168.06625,
+          "sync_us": 170.0884375
+        },
+        {
+          "submit_us": 167.39875,
+          "sync_us": 169.2903125
+        },
+        {
+          "submit_us": 165.441875,
+          "sync_us": 167.415
+        },
+        {
+          "submit_us": 167.1690625,
+          "sync_us": 169.0690625
+        },
+        {
+          "submit_us": 166.255,
+          "sync_us": 168.171875
+        },
+        {
+          "submit_us": 167.036875,
+          "sync_us": 168.903125
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 63.284375,
+          "sync_us": 65.3803125
+        },
+        {
+          "submit_us": 56.111875,
+          "sync_us": 58.1621875
+        },
+        {
+          "submit_us": 58.805625,
+          "sync_us": 60.8815625
+        },
+        {
+          "submit_us": 59.58625,
+          "sync_us": 61.7246875
+        },
+        {
+          "submit_us": 73.8809375,
+          "sync_us": 76.020625
+        },
+        {
+          "submit_us": 73.913125,
+          "sync_us": 76.065625
+        },
+        {
+          "submit_us": 74.8378125,
+          "sync_us": 76.9753125
+        },
+        {
+          "submit_us": 74.679375,
+          "sync_us": 76.74125
+        }
+      ]
+    },
+    "t3969": {
+      "baseline": [
+        {
+          "submit_us": 165.6915625,
+          "sync_us": 167.905625
+        },
+        {
+          "submit_us": 162.4484375,
+          "sync_us": 164.5828125
+        },
+        {
+          "submit_us": 161.2234375,
+          "sync_us": 163.238125
+        },
+        {
+          "submit_us": 162.366875,
+          "sync_us": 164.4853125
+        },
+        {
+          "submit_us": 160.5403125,
+          "sync_us": 162.5471875
+        },
+        {
+          "submit_us": 161.7671875,
+          "sync_us": 163.7828125
+        },
+        {
+          "submit_us": 161.00875,
+          "sync_us": 163.22375
+        },
+        {
+          "submit_us": 161.6784375,
+          "sync_us": 163.7628125
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 59.2084375,
+          "sync_us": 61.601875
+        },
+        {
+          "submit_us": 51.9075,
+          "sync_us": 54.5915625
+        },
+        {
+          "submit_us": 53.6003125,
+          "sync_us": 56.3521875
+        },
+        {
+          "submit_us": 52.7453125,
+          "sync_us": 55.66625
+        },
+        {
+          "submit_us": 54.280625,
+          "sync_us": 56.4759375
+        },
+        {
+          "submit_us": 52.801875,
+          "sync_us": 55.466875
+        },
+        {
+          "submit_us": 53.3225,
+          "sync_us": 55.7084375
+        },
+        {
+          "submit_us": 51.6471875,
+          "sync_us": 54.4334375
+        }
+      ]
+    }
+  },
+  "checks": {
+    "bs1": {
+      "elements": 1548,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "bs32": {
+      "elements": 49536,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t31": {
+      "elements": 47988,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t128": {
+      "elements": 198144,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "t3969": {
+      "elements": 6144012,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    }
+  },
+  "warmup": 4,
+  "repeats": 32,
+  "rounds": 8
+}

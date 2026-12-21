@@ -1,0 +1,95 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "fused_gdn_gating",
+  "runtime_sha256": "4472b99140ed54cb0d4bb04793ca04c119f6f36d35af336c08b1364ce00f1cb7",
+  "tests_sha256": "a42abb1c9bee2fe5c993c1da5294c0ee09ba159dea3b1b64fd6310a08bca1139",
+  "samples": 12,
+  "warmup": 4,
+  "checks": {
+    "bs1": {
+      "elements": 24,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "bs32": {
+      "elements": 768,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    }
+  },
+  "mode": "profile",
+  "cases": {
+    "bs1": {
+      "baseline": {
+        "kernels": [
+          "fused_gdn_gating_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 6.82,
+        "kernel_sum_p50_us": 6.82,
+        "pipe_p50": {
+          "vec_ratio": 0.525,
+          "mte2_ratio": 0.0935,
+          "mte3_ratio": 0.003
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_gating"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 1.45,
+        "kernel_sum_p50_us": 1.45,
+        "pipe_p50": {
+          "vec_ratio": 0.2485,
+          "mte2_ratio": 0.1725,
+          "mte3_ratio": 0.1505
+        }
+      }
+    },
+    "bs32": {
+      "baseline": {
+        "kernels": [
+          "fused_gdn_gating_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 7.16,
+        "kernel_sum_p50_us": 7.16,
+        "pipe_p50": {
+          "vec_ratio": 0.5185,
+          "mte2_ratio": 0.1185,
+          "mte3_ratio": 0.016
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_gating"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 2.8,
+        "kernel_sum_p50_us": 2.8,
+        "pipe_p50": {
+          "vec_ratio": 0.126,
+          "mte2_ratio": 0.298,
+          "mte3_ratio": 0.284
+        }
+      }
+    }
+  },
+  "source": "op_summary",
+  "csv_sha256": "c829be1c4adc9a7ae603e4f8a2276f7c95dc4eb2f4b95b62bfc56f18fdd5029c"
+}

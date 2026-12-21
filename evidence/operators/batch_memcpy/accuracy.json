@@ -1,0 +1,49 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "batch_memcpy",
+  "runtime_sha256": "c77c1f1f3f1f2d0be3fbc6d5989827ee4aad229bfb885c08eead32ce3d544452",
+  "tests_sha256": "e2ba135480513f47e50df5dc7f27751bbf4301b520499f47739f8f1354b93151",
+  "mode": "accuracy",
+  "cases": {
+    "bs1": {
+      "elements": 786688,
+      "bit_mismatches": 0,
+      "segments": 1,
+      "copied_bytes": 786432,
+      "guard_bytes": 256,
+      "output_guard_errors": 0
+    },
+    "bs32": {
+      "elements": 308084736,
+      "bit_mismatches": 0,
+      "segments": 768,
+      "copied_bytes": 307888128,
+      "guard_bytes": 196608,
+      "output_guard_errors": 0
+    },
+    "conv32": {
+      "elements": 499712,
+      "bit_mismatches": 0,
+      "segments": 32,
+      "copied_bytes": 491520,
+      "guard_bytes": 8192,
+      "output_guard_errors": 0
+    },
+    "ssm32": {
+      "elements": 25174016,
+      "bit_mismatches": 0,
+      "segments": 32,
+      "copied_bytes": 25165824,
+      "guard_bytes": 8192,
+      "output_guard_errors": 0
+    },
+    "tail32": {
+      "elements": 181760,
+      "bit_mismatches": 0,
+      "segments": 32,
+      "copied_bytes": 170176,
+      "guard_bytes": 11584,
+      "output_guard_errors": 0
+    }
+  }
+}

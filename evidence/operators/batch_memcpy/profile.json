@@ -1,0 +1,99 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "batch_memcpy",
+  "runtime_sha256": "c77c1f1f3f1f2d0be3fbc6d5989827ee4aad229bfb885c08eead32ce3d544452",
+  "tests_sha256": "e2ba135480513f47e50df5dc7f27751bbf4301b520499f47739f8f1354b93151",
+  "samples": 12,
+  "warmup": 4,
+  "checks": {
+    "bs1": {
+      "elements": 786688,
+      "bit_mismatches": 0,
+      "segments": 1,
+      "copied_bytes": 786432,
+      "guard_bytes": 256,
+      "output_guard_errors": 0
+    },
+    "bs32": {
+      "elements": 308084736,
+      "bit_mismatches": 0,
+      "segments": 768,
+      "copied_bytes": 307888128,
+      "guard_bytes": 196608,
+      "output_guard_errors": 0
+    }
+  },
+  "mode": "profile",
+  "cases": {
+    "bs1": {
+      "baseline": {
+        "kernels": [
+          "batch_memcpy_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 41.79,
+        "kernel_sum_p50_us": 41.79,
+        "pipe_p50": {
+          "vec_ratio": 0.001,
+          "mte2_ratio": 0.438,
+          "mte3_ratio": 0.5335000000000001
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_memcpyb"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 3.05,
+        "kernel_sum_p50_us": 3.05,
+        "pipe_p50": {
+          "vec_ratio": 0.010499999999999999,
+          "mte2_ratio": 0.144,
+          "mte3_ratio": 0.1685
+        }
+      }
+    },
+    "bs32": {
+      "baseline": {
+        "kernels": [
+          "batch_memcpy_kernel"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 1238.19,
+        "kernel_sum_p50_us": 1238.19,
+        "pipe_p50": {
+          "vec_ratio": 0.001,
+          "mte2_ratio": 0.598,
+          "mte3_ratio": 0.39
+        }
+      },
+      "candidate": {
+        "kernels": [
+          "q38_memcpyb"
+        ],
+        "samples": 12,
+        "tasks_per_call": [
+          1
+        ],
+        "device_sum_p50_us": 986.4000000000001,
+        "kernel_sum_p50_us": 986.4000000000001,
+        "pipe_p50": {
+          "vec_ratio": 0.0,
+          "mte2_ratio": 0.932,
+          "mte3_ratio": 0.749
+        }
+      }
+    }
+  },
+  "source": "op_summary",
+  "csv_sha256": "6a7949be14a987b0e62ba3d5a5893702d2d630f919d937aeb2dbf4953d174cae"
+}

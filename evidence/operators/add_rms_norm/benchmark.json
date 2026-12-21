@@ -1,0 +1,242 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "add_rms_norm",
+  "runtime_sha256": "a3c4198d89948838f36d69b2e8a03ec6a3d857cfb716d3f90335916b67e0a491",
+  "tests_sha256": "0ad59381f9165da6d279a55c3d331302440e10e83d7e77df5138763df85904ff",
+  "mode": "benchmark",
+  "cases": {
+    "rows513": {
+      "baseline": [
+        {
+          "submit_us": 44.203125,
+          "sync_us": 46.42375
+        },
+        {
+          "submit_us": 43.6359375,
+          "sync_us": 45.1871875
+        },
+        {
+          "submit_us": 43.341875,
+          "sync_us": 44.78875
+        },
+        {
+          "submit_us": 43.464375,
+          "sync_us": 44.95875
+        },
+        {
+          "submit_us": 44.1690625,
+          "sync_us": 45.6553125
+        },
+        {
+          "submit_us": 43.7234375,
+          "sync_us": 45.208125
+        },
+        {
+          "submit_us": 44.043125,
+          "sync_us": 45.5278125
+        },
+        {
+          "submit_us": 45.0671875,
+          "sync_us": 46.5590625
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 51.8853125,
+          "sync_us": 53.5209375
+        },
+        {
+          "submit_us": 48.2065625,
+          "sync_us": 49.64
+        },
+        {
+          "submit_us": 48.3365625,
+          "sync_us": 49.8253125
+        },
+        {
+          "submit_us": 45.7425,
+          "sync_us": 47.12125
+        },
+        {
+          "submit_us": 46.6421875,
+          "sync_us": 48.179375
+        },
+        {
+          "submit_us": 48.165,
+          "sync_us": 49.7171875
+        },
+        {
+          "submit_us": 50.2465625,
+          "sync_us": 51.63
+        },
+        {
+          "submit_us": 49.5825,
+          "sync_us": 51.1425
+        }
+      ]
+    },
+    "rows5248": {
+      "baseline": [
+        {
+          "submit_us": 54.450625,
+          "sync_us": 365.03375
+        },
+        {
+          "submit_us": 53.38,
+          "sync_us": 364.92375
+        },
+        {
+          "submit_us": 52.82625,
+          "sync_us": 365.189375
+        },
+        {
+          "submit_us": 55.091875,
+          "sync_us": 364.3596875
+        },
+        {
+          "submit_us": 52.6696875,
+          "sync_us": 364.3525
+        },
+        {
+          "submit_us": 53.1934375,
+          "sync_us": 364.6228125
+        },
+        {
+          "submit_us": 52.1865625,
+          "sync_us": 364.739375
+        },
+        {
+          "submit_us": 52.8115625,
+          "sync_us": 363.9984375
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 44.9565625,
+          "sync_us": 350.095625
+        },
+        {
+          "submit_us": 45.3921875,
+          "sync_us": 349.991875
+        },
+        {
+          "submit_us": 48.0990625,
+          "sync_us": 349.9325
+        },
+        {
+          "submit_us": 44.585,
+          "sync_us": 349.7671875
+        },
+        {
+          "submit_us": 47.79125,
+          "sync_us": 349.2178125
+        },
+        {
+          "submit_us": 47.1,
+          "sync_us": 350.780625
+        },
+        {
+          "submit_us": 44.811875,
+          "sync_us": 350.0275
+        },
+        {
+          "submit_us": 46.4203125,
+          "sync_us": 350.1596875
+        }
+      ]
+    },
+    "rows8064": {
+      "baseline": [
+        {
+          "submit_us": 44.97375,
+          "sync_us": 553.918125
+        },
+        {
+          "submit_us": 43.6840625,
+          "sync_us": 554.1578125
+        },
+        {
+          "submit_us": 42.9734375,
+          "sync_us": 554.0634375
+        },
+        {
+          "submit_us": 44.49,
+          "sync_us": 554.1025
+        },
+        {
+          "submit_us": 44.9675,
+          "sync_us": 553.875625
+        },
+        {
+          "submit_us": 44.6484375,
+          "sync_us": 554.2596875
+        },
+        {
+          "submit_us": 44.5834375,
+          "sync_us": 553.8146875
+        },
+        {
+          "submit_us": 44.540625,
+          "sync_us": 554.8071875
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 48.5178125,
+          "sync_us": 535.4315625
+        },
+        {
+          "submit_us": 48.5771875,
+          "sync_us": 535.24625
+        },
+        {
+          "submit_us": 46.296875,
+          "sync_us": 535.635625
+        },
+        {
+          "submit_us": 47.536875,
+          "sync_us": 534.8278125
+        },
+        {
+          "submit_us": 61.405625,
+          "sync_us": 535.446875
+        },
+        {
+          "submit_us": 47.506875,
+          "sync_us": 534.50125
+        },
+        {
+          "submit_us": 52.249375,
+          "sync_us": 535.5540625
+        },
+        {
+          "submit_us": 50.7378125,
+          "sync_us": 535.5271875
+        }
+      ]
+    }
+  },
+  "checks": {
+    "rows513": {
+      "elements": 5253120,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "rows5248": {
+      "elements": 53739520,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    },
+    "rows8064": {
+      "elements": 82575360,
+      "bit_mismatches": 0,
+      "output_guard_errors": 0,
+      "input_mutations": 0
+    }
+  },
+  "warmup": 4,
+  "repeats": 32,
+  "rounds": 8
+}

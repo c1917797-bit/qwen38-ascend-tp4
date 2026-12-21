@@ -1,0 +1,404 @@
+{
+  "schema": "q38.operator.v1",
+  "operator": "batch_memcpy",
+  "runtime_sha256": "c77c1f1f3f1f2d0be3fbc6d5989827ee4aad229bfb885c08eead32ce3d544452",
+  "tests_sha256": "e2ba135480513f47e50df5dc7f27751bbf4301b520499f47739f8f1354b93151",
+  "mode": "benchmark",
+  "cases": {
+    "bs1": {
+      "baseline": [
+        {
+          "submit_us": 51.37625,
+          "sync_us": 53.331875
+        },
+        {
+          "submit_us": 49.59875,
+          "sync_us": 51.4340625
+        },
+        {
+          "submit_us": 47.6625,
+          "sync_us": 49.4846875
+        },
+        {
+          "submit_us": 48.5990625,
+          "sync_us": 50.33875
+        },
+        {
+          "submit_us": 47.855625,
+          "sync_us": 49.570625
+        },
+        {
+          "submit_us": 47.63125,
+          "sync_us": 49.195625
+        },
+        {
+          "submit_us": 47.1109375,
+          "sync_us": 48.86375
+        },
+        {
+          "submit_us": 49.4128125,
+          "sync_us": 51.214375
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 17.0734375,
+          "sync_us": 18.4246875
+        },
+        {
+          "submit_us": 16.7146875,
+          "sync_us": 17.9084375
+        },
+        {
+          "submit_us": 17.4609375,
+          "sync_us": 19.1259375
+        },
+        {
+          "submit_us": 17.4671875,
+          "sync_us": 18.8015625
+        },
+        {
+          "submit_us": 16.635625,
+          "sync_us": 17.893125
+        },
+        {
+          "submit_us": 16.85,
+          "sync_us": 18.06125
+        },
+        {
+          "submit_us": 16.821875,
+          "sync_us": 18.05375
+        },
+        {
+          "submit_us": 16.68125,
+          "sync_us": 17.854375
+        }
+      ]
+    },
+    "bs32": {
+      "baseline": [
+        {
+          "submit_us": 48.0434375,
+          "sync_us": 1236.934375
+        },
+        {
+          "submit_us": 48.5165625,
+          "sync_us": 1236.6078125
+        },
+        {
+          "submit_us": 49.2965625,
+          "sync_us": 1237.0934375
+        },
+        {
+          "submit_us": 48.3975,
+          "sync_us": 1235.380625
+        },
+        {
+          "submit_us": 48.8003125,
+          "sync_us": 1235.66375
+        },
+        {
+          "submit_us": 48.466875,
+          "sync_us": 1236.959375
+        },
+        {
+          "submit_us": 47.76125,
+          "sync_us": 1235.9984375
+        },
+        {
+          "submit_us": 49.093125,
+          "sync_us": 1236.26125
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 17.2165625,
+          "sync_us": 988.1921875
+        },
+        {
+          "submit_us": 17.1371875,
+          "sync_us": 988.210625
+        },
+        {
+          "submit_us": 17.2846875,
+          "sync_us": 988.31
+        },
+        {
+          "submit_us": 16.7078125,
+          "sync_us": 988.245
+        },
+        {
+          "submit_us": 17.2475,
+          "sync_us": 988.8434375
+        },
+        {
+          "submit_us": 17.001875,
+          "sync_us": 988.686875
+        },
+        {
+          "submit_us": 17.16125,
+          "sync_us": 988.9965625
+        },
+        {
+          "submit_us": 17.07625,
+          "sync_us": 988.9128125
+        }
+      ]
+    },
+    "conv32": {
+      "baseline": [
+        {
+          "submit_us": 50.5515625,
+          "sync_us": 52.105625
+        },
+        {
+          "submit_us": 50.0875,
+          "sync_us": 51.623125
+        },
+        {
+          "submit_us": 50.075,
+          "sync_us": 51.5525
+        },
+        {
+          "submit_us": 49.5853125,
+          "sync_us": 51.0684375
+        },
+        {
+          "submit_us": 49.15625,
+          "sync_us": 50.64125
+        },
+        {
+          "submit_us": 50.4621875,
+          "sync_us": 51.9521875
+        },
+        {
+          "submit_us": 49.6446875,
+          "sync_us": 51.1196875
+        },
+        {
+          "submit_us": 49.5646875,
+          "sync_us": 51.050625
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 19.1975,
+          "sync_us": 20.5165625
+        },
+        {
+          "submit_us": 19.63875,
+          "sync_us": 20.9953125
+        },
+        {
+          "submit_us": 19.3709375,
+          "sync_us": 20.6346875
+        },
+        {
+          "submit_us": 19.0309375,
+          "sync_us": 20.27375
+        },
+        {
+          "submit_us": 18.9334375,
+          "sync_us": 20.219375
+        },
+        {
+          "submit_us": 18.8303125,
+          "sync_us": 20.0696875
+        },
+        {
+          "submit_us": 19.36,
+          "sync_us": 20.633125
+        },
+        {
+          "submit_us": 19.0771875,
+          "sync_us": 20.3753125
+        }
+      ]
+    },
+    "ssm32": {
+      "baseline": [
+        {
+          "submit_us": 49.8453125,
+          "sync_us": 51.814375
+        },
+        {
+          "submit_us": 48.9771875,
+          "sync_us": 51.0725
+        },
+        {
+          "submit_us": 49.2271875,
+          "sync_us": 51.155625
+        },
+        {
+          "submit_us": 49.076875,
+          "sync_us": 51.045
+        },
+        {
+          "submit_us": 48.025625,
+          "sync_us": 50.05
+        },
+        {
+          "submit_us": 49.750625,
+          "sync_us": 51.685625
+        },
+        {
+          "submit_us": 48.185,
+          "sync_us": 50.0909375
+        },
+        {
+          "submit_us": 48.2240625,
+          "sync_us": 50.113125
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 19.0709375,
+          "sync_us": 20.4878125
+        },
+        {
+          "submit_us": 19.5096875,
+          "sync_us": 20.778125
+        },
+        {
+          "submit_us": 19.0659375,
+          "sync_us": 20.3478125
+        },
+        {
+          "submit_us": 19.081875,
+          "sync_us": 20.2321875
+        },
+        {
+          "submit_us": 19.0665625,
+          "sync_us": 20.3709375
+        },
+        {
+          "submit_us": 18.8121875,
+          "sync_us": 20.135625
+        },
+        {
+          "submit_us": 19.06375,
+          "sync_us": 20.63375
+        },
+        {
+          "submit_us": 18.7590625,
+          "sync_us": 19.9909375
+        }
+      ]
+    },
+    "tail32": {
+      "baseline": [
+        {
+          "submit_us": 48.8528125,
+          "sync_us": 50.3534375
+        },
+        {
+          "submit_us": 48.935625,
+          "sync_us": 50.391875
+        },
+        {
+          "submit_us": 48.380625,
+          "sync_us": 49.8471875
+        },
+        {
+          "submit_us": 48.921875,
+          "sync_us": 50.3759375
+        },
+        {
+          "submit_us": 48.0415625,
+          "sync_us": 49.4659375
+        },
+        {
+          "submit_us": 49.13375,
+          "sync_us": 50.595
+        },
+        {
+          "submit_us": 48.35125,
+          "sync_us": 49.7840625
+        },
+        {
+          "submit_us": 48.5415625,
+          "sync_us": 49.9828125
+        }
+      ],
+      "candidate": [
+        {
+          "submit_us": 19.2134375,
+          "sync_us": 20.7984375
+        },
+        {
+          "submit_us": 19.1459375,
+          "sync_us": 20.37625
+        },
+        {
+          "submit_us": 19.0040625,
+          "sync_us": 20.311875
+        },
+        {
+          "submit_us": 18.8471875,
+          "sync_us": 20.0796875
+        },
+        {
+          "submit_us": 19.17125,
+          "sync_us": 20.42
+        },
+        {
+          "submit_us": 19.1125,
+          "sync_us": 20.2875
+        },
+        {
+          "submit_us": 19.4728125,
+          "sync_us": 20.7909375
+        },
+        {
+          "submit_us": 18.9290625,
+          "sync_us": 20.174375
+        }
+      ]
+    }
+  },
+  "checks": {
+    "bs1": {
+      "elements": 786688,
+      "bit_mismatches": 0,
+      "segments": 1,
+      "copied_bytes": 786432,
+      "guard_bytes": 256,
+      "output_guard_errors": 0
+    },
+    "bs32": {
+      "elements": 308084736,
+      "bit_mismatches": 0,
+      "segments": 768,
+      "copied_bytes": 307888128,
+      "guard_bytes": 196608,
+      "output_guard_errors": 0
+    },
+    "conv32": {
+      "elements": 499712,
+      "bit_mismatches": 0,
+      "segments": 32,
+      "copied_bytes": 491520,
+      "guard_bytes": 8192,
+      "output_guard_errors": 0
+    },
+    "ssm32": {
+      "elements": 25174016,
+      "bit_mismatches": 0,
+      "segments": 32,
+      "copied_bytes": 25165824,
+      "guard_bytes": 8192,
+      "output_guard_errors": 0
+    },
+    "tail32": {
+      "elements": 181760,
+      "bit_mismatches": 0,
+      "segments": 32,
+      "copied_bytes": 170176,
+      "guard_bytes": 11584,
+      "output_guard_errors": 0
+    }
+  },
+  "warmup": 4,
+  "repeats": 32,
+  "rounds": 8
+}
