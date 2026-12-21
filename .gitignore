@@ -13,7 +13,6 @@ __pycache__/
 /logs/
 /cache/
 /build*/
-/runtime/
 *.pem
 *.key
 *.safetensors

@@ -15,7 +15,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("tp4_receipts", ROOT / "bench/check23.py")
+SPEC = importlib.util.spec_from_file_location("tp4_receipts", ROOT / "benchmarks/model/check23.py")
 check = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(check)
 REFERENCE = ROOT / "evidence/reference"
@@ -86,7 +86,7 @@ class PublishedEvidence(unittest.TestCase):
             self.assertEqual(original["runtime"], current["runtime"])
             self.assertEqual(original["layout"], current["layout"])
             self.assertEqual(original["prototype"]["configuration"], current["prototype"]["configuration"])
-            for base, receipt in ((REFERENCE, original), (ROOT, current)):
+            for base, receipt in ((REFERENCE, original), (ROOT / "runtime/vllm_ascend", current)):
                 self.assertEqual(digest(base / "q38fastdispatch.py"), receipt["prototype"]["files"]["q38fastdispatch.py"])
 
     def test_summary_and_csv_match_recomputed_pairs(self):

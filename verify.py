@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-SPEC = importlib.util.spec_from_file_location("tp4_check", ROOT / "bench/check23.py")
+SPEC = importlib.util.spec_from_file_location("tp4_check", ROOT / "benchmarks/model/check23.py")
 check = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(check)
 CASES = {"b4s": (4096, 1, 6), "b4b": (4096, 32, 4), "b8s": (8192, 1, 6), "b8b": (8192, 32, 4)}
@@ -42,6 +42,7 @@ def validate_index(name):
 
 
 def audit():
+    layout = json.loads((ROOT / 'common/layout.json').read_bytes())
     reference = validate_index("reference")
     current = validate_index("rebuild")
     summary = check.decode((current / "verification.json").read_bytes())
@@ -68,7 +69,7 @@ def audit():
         for key, digest in doc["prototype"]["files"].items():
             if key.endswith((".o", ".so")):
                 continue
-            path = ROOT / key
+            path = ROOT / layout[key]
             require(path.resolve(strict=True) == path and ROOT in path.parents and sha(path) == digest,
                     f"source differs from the measured build: {key}")
         measured = run["comparisons"]["combined"]

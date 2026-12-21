@@ -19,7 +19,7 @@ from unittest.mock import patch
 
 
 SOURCES = Path(__file__).resolve().parents[1]
-PREFLIGHT = SOURCES / "rebuild31-preflight"
+PREFLIGHT = SOURCES / "benchmarks/preflight"
 
 SINGLE = [128] + [1]*31
 BATCH = [4096] + [32]*31
@@ -58,9 +58,9 @@ class Preflight(unittest.TestCase):
         (support / "fastenv").mkdir(parents=True)
         modules = ("gated", "qwen38_strict", "verify13", "parity", "stable30", "check23")
         for name in modules:
-            shutil.copyfile(SOURCES / "bench" / (name+".py"), root / "bench" / (name+".py"))
+            shutil.copyfile(SOURCES / "benchmarks/model" / (name+".py"), root / "bench" / (name+".py"))
         for name in ("q38fastdispatch.py", "execute-fast.py"):
-            shutil.copyfile(SOURCES / name, root / name)
+            shutil.copyfile(SOURCES / "runtime/vllm_ascend" / name, root / name)
         for name in ("preflight.sh", "probes.sh", "probe31.py", "verify31.py", "fastenv/sitecustomize.py"):
             shutil.copyfile(PREFLIGHT / name, support / name)
         for name in ("config.json", "model.safetensors.index.json", "exact-image-python", "q38fix.so"):
