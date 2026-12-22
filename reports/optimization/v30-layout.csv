@@ -1,0 +1,5 @@
+run,batch,prompt_tokens,output_tokens,repeats,token_mismatches,full_gdn_steps,full_qkv_steps
+b4s,1,4096,16,6,0,15,15
+b4b,32,4096,16,4,0,0,0
+b8s,1,8192,16,6,0,15,15
+b8b,32,8192,16,4,0,0,0

@@ -35,6 +35,16 @@ class ArchiveTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     archive.check_six("l2norm_fwd", "l2", 28)
 
+    def test_reference_and_six_targets_required(self):
+        manifest = archive.HERE / "SHA256SUMS"
+        lines = manifest.read_text("utf-8").splitlines()
+        for name in ("batch_memcpy", "split_qkv_rmsnorm_mrope"):
+            suffix = f"operators/{name}/reports/optimization.pdf"
+            text = "\n".join(line for line in lines if not line.endswith(suffix))
+            with self.subTest(name=name), patch.object(Path, "read_text", return_value=text):
+                with self.assertRaisesRegex(ValueError, "all six target reports"):
+                    archive.files()
+
     def test_missing_window(self):
         original = archive.load
 

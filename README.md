@@ -4,7 +4,7 @@
 
 ## 单算子优化历史
 
-[历史报告与离线复核](reports/optimization/README.md)收录五项单独接入实验的 PDF、逐窗口设备计时及整模配对数据，同时保留 QKV、批量拷贝和 AddRMSNorm 的独立记录。可从每个算子的 `reports/` 查看开发阶段的选型和回退，从 `profiling/` 查看交付复测。
+[QKV 优化样例](operators/split_qkv_rmsnorm_mrope/reports/optimization.pdf)和[六个目标算子的独立报告](reports/optimization/README.md)均提供 PDF。六项的代表用例都缩短了设备时延，单独接入整模的 12 个批量结果中有 6 个吞吐下降。报告区分单项替换、算子与布局组合、完整方案，并列出波动区间。每个算子的 `reports/` 保留历史选型和回退，`profiling/` 记录交付复测。
 
 ## 目录重构后的 910B4 验收
 
