@@ -1,0 +1,213 @@
+{
+  "status": "succeeded",
+  "official_score": 86.83077541607975,
+  "evaluation_cycles": 10,
+  "stop_reason": "optimization_cycle_budget",
+  "target_score": 99,
+  "target_achieved": false,
+  "complete_result_sha256": "8c157db970fea9ee6ca85bdd156dc4c0ee3e5f6a96269eae28bb3984a9893e20",
+  "report": [
+    {
+      "case_id": "decode-1-kv2",
+      "passed": true,
+      "elapsed_us": 11.0384
+    },
+    {
+      "case_id": "decode-1-kv4",
+      "passed": true,
+      "elapsed_us": 9.666
+    },
+    {
+      "case_id": "small-32-kv2",
+      "passed": true,
+      "elapsed_us": 15.3396
+    },
+    {
+      "case_id": "small-64-kv4",
+      "passed": true,
+      "elapsed_us": 16.2092
+    },
+    {
+      "case_id": "medium-256-kv4",
+      "passed": true,
+      "elapsed_us": 20.9332
+    },
+    {
+      "case_id": "medium-256-bias",
+      "passed": true,
+      "elapsed_us": 22.0836
+    },
+    {
+      "case_id": "prefill-1024-kv4",
+      "passed": true,
+      "elapsed_us": 40.7952
+    }
+  ],
+  "oracle": [
+    {
+      "interleaved": 1,
+      "strict_fp32": 0,
+      "rounded_diagnostic": 1,
+      "q_err": 0.003895044327,
+      "k_err": 0.003878474236,
+      "qr_err": 1.490116119e-08,
+      "kr_err": 0,
+      "v_exact": 1,
+      "gate_exact": 1,
+      "case_id": "decode-1-kv2"
+    },
+    {
+      "interleaved": 1,
+      "strict_fp32": 0,
+      "rounded_diagnostic": 1,
+      "q_err": 0.003895044327,
+      "k_err": 0.003878474236,
+      "qr_err": 1.490116119e-08,
+      "kr_err": 0,
+      "v_exact": 1,
+      "gate_exact": 1,
+      "case_id": "decode-1-kv4"
+    },
+    {
+      "interleaved": 1,
+      "strict_fp32": 0,
+      "rounded_diagnostic": 1,
+      "q_err": 0.003895044327,
+      "k_err": 0.003902792931,
+      "qr_err": 1.490116119e-08,
+      "kr_err": 7.450580597e-09,
+      "v_exact": 1,
+      "gate_exact": 1,
+      "case_id": "small-32-kv2"
+    },
+    {
+      "interleaved": 1,
+      "strict_fp32": 0,
+      "rounded_diagnostic": 1,
+      "q_err": 0.003895044327,
+      "k_err": 0.003902792931,
+      "qr_err": 1.490116119e-08,
+      "kr_err": 7.450580597e-09,
+      "v_exact": 1,
+      "gate_exact": 1,
+      "case_id": "small-64-kv4"
+    },
+    {
+      "interleaved": 0,
+      "strict_fp32": 0,
+      "rounded_diagnostic": 1,
+      "q_err": 0.004673242569,
+      "k_err": 0.003902792931,
+      "qr_err": 7.450580597e-09,
+      "kr_err": 0,
+      "v_exact": 1,
+      "gate_exact": 1,
+      "case_id": "medium-256-kv4"
+    },
+    {
+      "interleaved": 1,
+      "strict_fp32": 0,
+      "rounded_diagnostic": 1,
+      "q_err": 0.003891706467,
+      "k_err": 0.003902792931,
+      "qr_err": 0,
+      "kr_err": 0,
+      "v_exact": 1,
+      "gate_exact": 1,
+      "case_id": "medium-256-bias"
+    },
+    {
+      "interleaved": 1,
+      "strict_fp32": 0,
+      "rounded_diagnostic": 1,
+      "q_err": 0.003895044327,
+      "k_err": 0.003902792931,
+      "qr_err": 1.490116119e-08,
+      "kr_err": 7.450580597e-09,
+      "v_exact": 1,
+      "gate_exact": 1,
+      "case_id": "prefill-1024-kv4"
+    }
+  ],
+  "targets": {
+    "decode-1-kv2": 14.72,
+    "decode-1-kv4": 7.05,
+    "small-32-kv2": 9.86,
+    "small-64-kv4": 11.16,
+    "medium-256-kv4": 13.95,
+    "medium-256-bias": 15.3,
+    "prefill-1024-kv4": 29.04
+  },
+  "profiler": [
+    {
+      "case_id": "decode-1-kv2",
+      "blocks": 9,
+      "samples": 50,
+      "task_us": 3.86,
+      "vec_us": 0.47,
+      "scalar_us": 1.775,
+      "mte2_us": 0.388,
+      "mte3_us": 0.259
+    },
+    {
+      "case_id": "decode-1-kv4",
+      "blocks": 10,
+      "samples": 50,
+      "task_us": 4.01,
+      "vec_us": 0.472,
+      "scalar_us": 1.8155,
+      "mte2_us": 0.392,
+      "mte3_us": 0.268
+    },
+    {
+      "case_id": "small-32-kv2",
+      "blocks": 32,
+      "samples": 50,
+      "task_us": 7.85,
+      "vec_us": 1.228,
+      "scalar_us": 2.8515,
+      "mte2_us": 2.221,
+      "mte3_us": 0.338
+    },
+    {
+      "case_id": "small-64-kv4",
+      "blocks": 40,
+      "samples": 50,
+      "task_us": 10.24,
+      "vec_us": 1.941,
+      "scalar_us": 3.078,
+      "mte2_us": 4.1415,
+      "mte3_us": 0.556
+    },
+    {
+      "case_id": "medium-256-kv4",
+      "blocks": 40,
+      "samples": 50,
+      "task_us": 16.16,
+      "vec_us": 7.184,
+      "scalar_us": 4.887,
+      "mte2_us": 5.1485,
+      "mte3_us": 2.2815
+    },
+    {
+      "case_id": "medium-256-bias",
+      "blocks": 40,
+      "samples": 50,
+      "task_us": 17.7,
+      "vec_us": 8.423,
+      "scalar_us": 5.0795,
+      "mte2_us": 5.113,
+      "mte3_us": 2.2815
+    },
+    {
+      "case_id": "prefill-1024-kv4",
+      "blocks": 40,
+      "samples": 50,
+      "task_us": 38.68,
+      "vec_us": 28.152,
+      "scalar_us": 12.086,
+      "mte2_us": 9.1795,
+      "mte3_us": 9.206
+    }
+  ]
+}

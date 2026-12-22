@@ -4,6 +4,7 @@
 
 原生对照为 `npu_add_rms_norm_bias`，候选通过 [PyTorch 入口](torch_binding/__init__.py) 的 `Post5120` 调用 [Ascend C 实现](op_kernel/)。对应设备入口为 `q38_pair30`。按两行分块，分别安排残差和归一化输出的搬运与等待。整模按实际行数选变体。
 
+- [历史单算子优化报告](reports/README.md)
 - [接口、分块策略和精度边界](DESIGN.md)
 - [独立编译目标及依赖](op_host/targets.sh) · [完整调用示例](examples/run.py)
 - [接口测试](tests/test_contract.py) · [原生参考和对照用例](reference/cases.py)

@@ -1,0 +1,88 @@
+{
+  "rejected_checks": {},
+  "first": {
+    "capture_sha256": "fa3b3e6e5797e549bab850f2be700edfc533e02d23b9ced4f676b4fa365bb857",
+    "samples": 12,
+    "warmup": 4,
+    "cases": {
+      "batch_memcpy_kernel_ssm32": {
+        "checked_bytes": 25174016,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 70.92,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "batch_memcpy_kernel": 70.92
+          },
+          "submit_us": 45.73578125,
+          "sync_us": 47.704843749999995
+        },
+        "trial": {
+          "device_sum_p50_us": 36.5,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 36.5
+          },
+          "submit_us": 19.58125,
+          "sync_us": 20.8215625
+        }
+      },
+      "batch_memcpy_kernel_conv32": {
+        "checked_bytes": 499712,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 3.74,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "batch_memcpy_kernel": 3.74
+          },
+          "submit_us": 48.6184375,
+          "sync_us": 50.142812500000005
+        },
+        "trial": {
+          "device_sum_p50_us": 4.47,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 4.47
+          },
+          "submit_us": 19.952656249999997,
+          "sync_us": 21.4646875
+        }
+      },
+      "batch_memcpy_kernel_tail32": {
+        "checked_bytes": 540672,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 3.52,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "batch_memcpy_kernel": 3.52
+          },
+          "submit_us": 48.5778125,
+          "sync_us": 50.104375
+        },
+        "trial": {
+          "device_sum_p50_us": 4.18,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 4.18
+          },
+          "submit_us": 19.021875,
+          "sync_us": 20.397343749999997
+        }
+      }
+    }
+  }
+}

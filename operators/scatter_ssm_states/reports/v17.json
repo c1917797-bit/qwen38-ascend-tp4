@@ -1,0 +1,168 @@
+{
+  "rejected_checks": {},
+  "first": {
+    "capture_sha256": "fa3b3e6e5797e549bab850f2be700edfc533e02d23b9ced4f676b4fa365bb857",
+    "samples": 12,
+    "warmup": 4,
+    "cases": {
+      "_scatter_ssm_states_kernel_ssm32": {
+        "checked_bytes": 29116928,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 47.56,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "_scatter_ssm_states_kernel": 47.56
+          },
+          "submit_us": 96.02734375,
+          "sync_us": 97.59593749999999
+        },
+        "trial": {
+          "device_sum_p50_us": 35.77,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 35.77
+          },
+          "submit_us": 50.70890625,
+          "sync_us": 52.285
+        }
+      },
+      "_scatter_ssm_states_kernel_conv32": {
+        "checked_bytes": 577792,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 6.83,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "_scatter_ssm_states_kernel": 6.83
+          },
+          "submit_us": 103.35828125,
+          "sync_us": 105.018125
+        },
+        "trial": {
+          "device_sum_p50_us": 4.07,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 4.07
+          },
+          "submit_us": 53.62203125,
+          "sync_us": 55.3765625
+        }
+      },
+      "_scatter_ssm_states_kernel_tail32": {
+        "checked_bytes": 1218336,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 12.73,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "_scatter_ssm_states_kernel": 12.73
+          },
+          "submit_us": 104.25671875,
+          "sync_us": 105.95546875
+        },
+        "trial": {
+          "device_sum_p50_us": 9.9,
+          "sizes": [
+            3
+          ],
+          "ops": {
+            "aclnnInplaceCopy_CastAiCore_Cast": 1.39,
+            "aclnnInplaceCopy_SliceAiCore_Slice": 4.17,
+            "q38_state": 4.4
+          },
+          "submit_us": 97.20515624999999,
+          "sync_us": 99.15390625
+        }
+      },
+      "_scatter_ssm_states_kernel_bf16_to_f32_bs1": {
+        "checked_bytes": 4721664,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 5,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "_scatter_ssm_states_kernel": 5
+          },
+          "submit_us": 95.83734375,
+          "sync_us": 97.4115625
+        },
+        "trial": {
+          "device_sum_p50_us": 4.17,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 4.17
+          },
+          "submit_us": 49.3846875,
+          "sync_us": 50.81375
+        }
+      },
+      "_scatter_ssm_states_kernel_bf16_to_f32_bs31": {
+        "checked_bytes": 28329984,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 31.11,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "_scatter_ssm_states_kernel": 31.11
+          },
+          "submit_us": 93.844375,
+          "sync_us": 95.29109375
+        },
+        "trial": {
+          "device_sum_p50_us": 20.25,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 20.25
+          },
+          "submit_us": 49.015625,
+          "sync_us": 50.454375
+        }
+      },
+      "_scatter_ssm_states_kernel_bf16_to_f32_bs32": {
+        "checked_bytes": 29116928,
+        "unequal_bytes": 0,
+        "native": {
+          "device_sum_p50_us": 31.94,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "_scatter_ssm_states_kernel": 31.94
+          },
+          "submit_us": 93.5775,
+          "sync_us": 95.070625
+        },
+        "trial": {
+          "device_sum_p50_us": 21.14,
+          "sizes": [
+            1
+          ],
+          "ops": {
+            "q38_state": 21.14
+          },
+          "submit_us": 48.157968749999995,
+          "sync_us": 49.62265625
+        }
+      }
+    }
+  }
+}

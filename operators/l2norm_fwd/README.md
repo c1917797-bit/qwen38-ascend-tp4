@@ -4,6 +4,7 @@ BF16 `[1,T,4,128]`，按最后一维归一化，固定 `eps=1e-6`。
 
 原生对照为 `l2norm_fwd_kernel2`，候选通过 [PyTorch 入口](torch_binding/__init__.py) 的 `l2_special / l2norm_fwd` 调用 [Ascend C 实现](op_kernel/)。对应设备入口为 `q38_l2b / q38_l2 / q38_norm`。解码按批宽选择核数与分块，其他长度使用通用归约。
 
+- [历史单算子优化报告](reports/README.md) · [PDF](reports/optimization.pdf)
 - [接口、分块策略和精度边界](DESIGN.md)
 - [独立编译目标及依赖](op_host/targets.sh) · [完整调用示例](examples/run.py)
 - [接口测试](tests/test_contract.py) · [原生参考和对照用例](reference/cases.py)

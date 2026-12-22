@@ -1,0 +1,25 @@
+run,case,checked_bytes,unequal_bytes,native_p50_us,native_min_us,native_max_us,trial_p50_us,trial_min_us,trial_max_us,reduction_pct,kernel
+train1,_scatter_ssm_states_kernel_ssm32,29116928,0,46.57,45.5,47.46,35.68,34.98,36.66,23.38415288812541,q38_state
+train1,_scatter_ssm_states_kernel_conv32,577792,0,7.22,6.3,8.4,4.1,3.68,4.36,43.21329639889196,q38_state
+train1,_scatter_ssm_states_kernel_tail32,1218336,0,13.73,13.52,15.46,9.39,7.699999999999999,11.1,31.609613983976693,aclnnInplaceCopy_CastAiCore_Cast aclnnInplaceCopy_SliceAiCore_Slice q38_state
+train1,_scatter_ssm_states_kernel_bf16_to_f32_bs1,4721664,0,4.92,4.5,5.5,4.25,3.84,4.66,13.617886178861783,q38_state
+train1,_scatter_ssm_states_kernel_bf16_to_f32_bs31,28329984,0,30.94,30.0,32.72,20.25,19.74,20.88,34.550743374272784,q38_state
+train1,_scatter_ssm_states_kernel_bf16_to_f32_bs32,29116928,0,31.76,31.02,32.52,20.89,20.46,21.28,34.225440806045334,q38_state
+confirm1,_scatter_ssm_states_kernel_ssm32,29116928,0,47.22,45.82,49.06,35.84,35.34,36.44,24.09995764506564,q38_state
+confirm1,_scatter_ssm_states_kernel_conv32,577792,0,7.02,6.44,7.76,4.07,3.74,4.4,42.02279202279201,q38_state
+confirm1,_scatter_ssm_states_kernel_tail32,1218336,0,13.76,13.56,15.42,9.08,7.5,10.940000000000001,34.01162790697674,aclnnInplaceCopy_CastAiCore_Cast aclnnInplaceCopy_SliceAiCore_Slice q38_state
+confirm1,_scatter_ssm_states_kernel_bf16_to_f32_bs1,4721664,0,4.92,4.34,5.34,4.26,3.78,4.74,13.414634146341465,q38_state
+confirm1,_scatter_ssm_states_kernel_bf16_to_f32_bs31,28329984,0,31.16,30.12,32.1,20.19,19.64,20.7,35.20539152759948,q38_state
+confirm1,_scatter_ssm_states_kernel_bf16_to_f32_bs32,29116928,0,32.19,31.18,33.5,20.94,20.38,21.9,34.94874184529356,q38_state
+train2,_scatter_ssm_states_kernel_ssm32,29116928,0,46.8,45.34,48.0,35.73,35.06,36.14,23.65384615384616,q38_state
+train2,_scatter_ssm_states_kernel_conv32,577792,0,7.27,6.42,8.36,4.09,3.72,4.5,43.7414030261348,q38_state
+train2,_scatter_ssm_states_kernel_tail32,1218336,0,12.79,12.68,14.44,9.23,7.74,10.88,27.834245504300227,aclnnInplaceCopy_CastAiCore_Cast aclnnInplaceCopy_SliceAiCore_Slice q38_state
+train2,_scatter_ssm_states_kernel_bf16_to_f32_bs1,4721664,0,4.99,4.46,5.92,4.25,3.9,4.68,14.829659318637278,q38_state
+train2,_scatter_ssm_states_kernel_bf16_to_f32_bs31,28329984,0,30.64,29.6,31.44,20.12,19.66,20.48,34.33420365535248,q38_state
+train2,_scatter_ssm_states_kernel_bf16_to_f32_bs32,29116928,0,31.59,30.7,32.66,20.71,20.44,21.7,34.44127888572333,q38_state
+confirm2,_scatter_ssm_states_kernel_ssm32,29116928,0,47.32,45.68,48.96,35.77,35.3,36.32,24.408284023668635,q38_state
+confirm2,_scatter_ssm_states_kernel_conv32,577792,0,6.89,5.96,7.46,4.09,3.6,4.5,40.638606676342526,q38_state
+confirm2,_scatter_ssm_states_kernel_tail32,1218336,0,13.71,13.5,13.9,9.19,7.66,10.96,32.96863603209337,aclnnInplaceCopy_CastAiCore_Cast aclnnInplaceCopy_SliceAiCore_Slice q38_state
+confirm2,_scatter_ssm_states_kernel_bf16_to_f32_bs1,4721664,0,4.95,4.36,5.66,4.24,3.88,4.6,14.343434343434346,q38_state
+confirm2,_scatter_ssm_states_kernel_bf16_to_f32_bs31,28329984,0,31.01,30.08,31.9,20.34,19.66,21.0,34.4082554014834,q38_state
+confirm2,_scatter_ssm_states_kernel_bf16_to_f32_bs32,29116928,0,31.84,30.96,33.06,21.15,20.5,21.8,33.574120603015075,q38_state

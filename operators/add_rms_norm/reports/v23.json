@@ -1,0 +1,330 @@
+{
+  "short_probe": [
+    {
+      "rows": 1,
+      "mode": "3",
+      "mode2_mismatches": 3724,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 126.39,
+        "two": 128.788,
+        "release": 102.307
+      }
+    },
+    {
+      "rows": 3,
+      "mode": "3",
+      "mode2_mismatches": 11146,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 128.913,
+        "two": 127.482,
+        "release": 103.408
+      }
+    },
+    {
+      "rows": 16,
+      "mode": "3",
+      "mode2_mismatches": 58772,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 131.275,
+        "two": 129.239,
+        "release": 107.225
+      }
+    },
+    {
+      "rows": 32,
+      "mode": "3",
+      "mode2_mismatches": 117198,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 132.054,
+        "two": 135.363,
+        "release": 106.65
+      }
+    },
+    {
+      "rows": 128,
+      "mode": "3",
+      "mode2_mismatches": 468567,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 130.91899999999998,
+        "two": 131.753,
+        "release": 106.679
+      }
+    },
+    {
+      "rows": 512,
+      "mode": "3",
+      "mode2_mismatches": 1876860,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 126.406,
+        "two": 129.238,
+        "release": 104.40199999999999
+      }
+    },
+    {
+      "rows": 539,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 127.072,
+        "two": 131.359,
+        "release": 101.048
+      }
+    },
+    {
+      "rows": 1024,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 130.50900000000001,
+        "two": 128.633,
+        "release": 105.647
+      }
+    },
+    {
+      "rows": 1152,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 128.653,
+        "two": 131.112,
+        "release": 107.693
+      }
+    },
+    {
+      "rows": 1408,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 134.374,
+        "two": 129.441,
+        "release": 115.935
+      }
+    },
+    {
+      "rows": 2496,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 174.139,
+        "two": 175.097,
+        "release": 187.72
+      }
+    },
+    {
+      "rows": 2816,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 215.676,
+        "two": 215.52100000000002,
+        "release": 222.11599999999999
+      }
+    },
+    {
+      "rows": 5248,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 381.97,
+        "two": 379.659,
+        "release": 394.031
+      }
+    },
+    {
+      "rows": 6001,
+      "mode": "2",
+      "mode2_mismatches": 0,
+      "selected_mismatches": 0,
+      "mode2_times": {
+        "one": 427.541,
+        "two": 426.51099999999997,
+        "release": 440.423
+      }
+    }
+  ],
+  "launch": [
+    {
+      "n": 1,
+      "mode": "3",
+      "median_us": {
+        "release": 104.79,
+        "two": 117.729,
+        "wide": 123.251
+      },
+      "wins": 2
+    },
+    {
+      "n": 16,
+      "mode": "3",
+      "median_us": {
+        "release": 100.768,
+        "two": 120.769,
+        "wide": 121.11
+      },
+      "wins": 2
+    },
+    {
+      "n": 128,
+      "mode": "3",
+      "median_us": {
+        "release": 112.59,
+        "two": 131.4555,
+        "wide": 120.317
+      },
+      "wins": 3
+    },
+    {
+      "n": 512,
+      "mode": "3",
+      "median_us": {
+        "release": 109.435,
+        "two": 122.708,
+        "wide": 123.1485
+      },
+      "wins": 2
+    },
+    {
+      "n": 539,
+      "mode": "2",
+      "median_us": {
+        "release": 95.595,
+        "two": 115.1145,
+        "wide": 114.4275
+      },
+      "wins": 2
+    },
+    {
+      "n": 1152,
+      "mode": "2",
+      "median_us": {
+        "release": 106.567,
+        "two": 120.459,
+        "wide": 116.791
+      },
+      "wins": 3
+    },
+    {
+      "n": 1280,
+      "mode": "2",
+      "median_us": {
+        "release": 113.672,
+        "two": 129.631,
+        "wide": 117.8455
+      },
+      "wins": 4
+    },
+    {
+      "n": 1408,
+      "mode": "2",
+      "median_us": {
+        "release": 114.373,
+        "two": 121.613,
+        "wide": 121.5345
+      },
+      "wins": 1
+    },
+    {
+      "n": 2434,
+      "mode": "2",
+      "median_us": {
+        "release": 180.758,
+        "two": 154.398,
+        "wide": 147.3655
+      },
+      "wins": 2
+    },
+    {
+      "n": 2560,
+      "mode": "2",
+      "median_us": {
+        "release": 196.948,
+        "two": 169.225,
+        "wide": 166.8735
+      },
+      "wins": 4
+    },
+    {
+      "n": 2816,
+      "mode": "2",
+      "median_us": {
+        "release": 222.092,
+        "two": 196.585,
+        "wide": 197.823
+      },
+      "wins": 2
+    },
+    {
+      "n": 3456,
+      "mode": "2",
+      "median_us": {
+        "release": 271.436,
+        "two": 251.1385,
+        "wide": 250.391
+      },
+      "wins": 3
+    },
+    {
+      "n": 3584,
+      "mode": "2",
+      "median_us": {
+        "release": 283.958,
+        "two": 258.5425,
+        "wide": 259.1945
+      },
+      "wins": 2
+    },
+    {
+      "n": 3840,
+      "mode": "2",
+      "median_us": {
+        "release": 300.901,
+        "two": 275.6595,
+        "wide": 275.4415
+      },
+      "wins": 2
+    },
+    {
+      "n": 4736,
+      "mode": "2",
+      "median_us": {
+        "release": 359.759,
+        "two": 333.2795,
+        "wide": 336.7565
+      },
+      "wins": 0
+    },
+    {
+      "n": 4864,
+      "mode": "2",
+      "median_us": {
+        "release": 366.542,
+        "two": 338.5555,
+        "wide": 337.9265
+      },
+      "wins": 2
+    },
+    {
+      "n": 5248,
+      "mode": "2",
+      "median_us": {
+        "release": 390.873,
+        "two": 366.5005,
+        "wide": 367.404
+      },
+      "wins": 1
+    }
+  ]
+}

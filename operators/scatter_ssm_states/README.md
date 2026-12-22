@@ -4,6 +4,7 @@
 
 原生对照为 `_scatter_ssm_states_kernel`，候选通过 [PyTorch 入口](torch_binding/__init__.py) 的 `scatter_ssm_states_` 调用 [Ascend C 实现](op_kernel/)。对应设备入口为 `q38_state`。将行寻址、可选的精度转换和目标回写合并，测试同时检查未选槽。
 
+- [历史单算子优化报告](reports/README.md) · [PDF](reports/optimization.pdf)
 - [接口、分块策略和精度边界](DESIGN.md)
 - [独立编译目标及依赖](op_host/targets.sh) · [完整调用示例](examples/run.py)
 - [接口测试](tests/test_contract.py) · [原生参考和对照用例](reference/cases.py)

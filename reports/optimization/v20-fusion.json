@@ -1,0 +1,192 @@
+{
+  "capture_sha256": "5a40e83f8924044ceda76dce602b5f475d0ef5afa6cfbcd5dbf2140fadb7b13e",
+  "samples": 24,
+  "cases": {
+    "trial-headnorm_128": {
+      "device_sum_p50_us": 3.88,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 3.88
+      }
+    },
+    "native-headnorm_128": {
+      "device_sum_p50_us": 52.21,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 15.83,
+        "l2norm_fwd_kernel2": 2.61
+      }
+    },
+    "trial-headnorm_3968": {
+      "device_sum_p50_us": 38.3,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 38.3
+      }
+    },
+    "native-headnorm_3968": {
+      "device_sum_p50_us": 111.66,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 22.05,
+        "l2norm_fwd_kernel2": 19.75
+      }
+    },
+    "trial-headnorm_7120": {
+      "device_sum_p50_us": 67.3,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 67.3
+      }
+    },
+    "native-headnorm_7120": {
+      "device_sum_p50_us": 146.51,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 26.29,
+        "l2norm_fwd_kernel2": 26.03
+      }
+    },
+    "trial-headnorm_7128": {
+      "device_sum_p50_us": 66.99,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 66.99
+      }
+    },
+    "native-headnorm_7128": {
+      "device_sum_p50_us": 146.62,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 26.46,
+        "l2norm_fwd_kernel2": 26.11
+      }
+    },
+    "trial-headnorm_7136": {
+      "device_sum_p50_us": 68.36,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 68.36
+      }
+    },
+    "native-headnorm_7136": {
+      "device_sum_p50_us": 147.11,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 26.49,
+        "l2norm_fwd_kernel2": 26.11
+      }
+    },
+    "trial-headnorm_7144": {
+      "device_sum_p50_us": 66.96,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 66.96
+      }
+    },
+    "native-headnorm_7144": {
+      "device_sum_p50_us": 148.0,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 26.47,
+        "l2norm_fwd_kernel2": 26.11
+      }
+    },
+    "trial-headnorm_129": {
+      "device_sum_p50_us": 3.9,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 3.9
+      }
+    },
+    "native-headnorm_129": {
+      "device_sum_p50_us": 52.38,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 15.89,
+        "l2norm_fwd_kernel2": 2.5
+      }
+    },
+    "trial-headnorm_3969": {
+      "device_sum_p50_us": 38.21,
+      "sizes": [
+        1
+      ],
+      "ops": {
+        "q38_headnorm": 38.21
+      }
+    },
+    "native-headnorm_3969": {
+      "device_sum_p50_us": 111.74,
+      "sizes": [
+        5
+      ],
+      "ops": {
+        "aclnnInplaceCopy_TransposeAiCore_Transpose": 22.07,
+        "l2norm_fwd_kernel2": 19.77
+      }
+    }
+  },
+  "checks": {
+    "headnorm_128": [
+      655360,
+      0
+    ],
+    "headnorm_3968": [
+      20316160,
+      0
+    ],
+    "headnorm_7120": [
+      36454400,
+      0
+    ],
+    "headnorm_7128": [
+      36495360,
+      0
+    ],
+    "headnorm_7136": [
+      36536320,
+      0
+    ],
+    "headnorm_7144": [
+      36577280,
+      0
+    ],
+    "headnorm_129": [
+      660480,
+      0
+    ],
+    "headnorm_3969": [
+      20321280,
+      0
+    ]
+  }
+}

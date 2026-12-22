@@ -4,6 +4,7 @@
 
 原生对照为 `_gather_ssm_states_kernel`，候选通过 [PyTorch 入口](torch_binding/__init__.py) 的 `gather_ssm_states` 调用 [Ascend C 实现](op_kernel/)。对应设备入口为 `q38_state`。读状态时直接完成允许的 FP32 到 BF16 转换，省去独立转换与一份中间结果。
 
+- [历史单算子优化报告](reports/README.md) · [PDF](reports/optimization.pdf)
 - [接口、分块策略和精度边界](DESIGN.md)
 - [独立编译目标及依赖](op_host/targets.sh) · [完整调用示例](examples/run.py)
 - [接口测试](tests/test_contract.py) · [原生参考和对照用例](reference/cases.py)

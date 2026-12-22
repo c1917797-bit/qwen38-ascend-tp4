@@ -4,6 +4,7 @@
 
 原生对照为 `batch_memcpy_kernel`，候选通过 [PyTorch 入口](torch_binding/__init__.py) 的 `batch_memcpy_kernel` 调用 [Ascend C 实现](op_kernel/)。对应设备入口为 `q38_memcpyb`。按长度、地址对齐和段数分配向量核，大段并行复制，小段与尾部保持单写者。
 
+- [历史单算子优化报告](reports/README.md)
 - [接口、分块策略和精度边界](DESIGN.md)
 - [独立编译目标及依赖](op_host/targets.sh) · [完整调用示例](examples/run.py)
 - [接口测试](tests/test_contract.py) · [原生参考和对照用例](reference/cases.py)

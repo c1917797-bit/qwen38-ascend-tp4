@@ -1,0 +1,162 @@
+{
+  "0abf68fad5004f5f8ce3f18c5b11e7e3-1.json": {
+    "score": 65.11490652882604,
+    "cases": [
+      {
+        "case_id": "decode-1-kv2",
+        "passed": true,
+        "elapsed_us": 20.554
+      },
+      {
+        "case_id": "decode-1-kv4",
+        "passed": true,
+        "elapsed_us": 19.1644
+      },
+      {
+        "case_id": "small-32-kv2",
+        "passed": true,
+        "elapsed_us": 21.2032
+      },
+      {
+        "case_id": "small-64-kv4",
+        "passed": true,
+        "elapsed_us": 26.3464
+      },
+      {
+        "case_id": "medium-256-kv4",
+        "passed": true,
+        "elapsed_us": 31.516
+      },
+      {
+        "case_id": "medium-256-bias",
+        "passed": true,
+        "elapsed_us": 35.072
+      },
+      {
+        "case_id": "prefill-1024-kv4",
+        "passed": true,
+        "elapsed_us": 87.9924
+      }
+    ]
+  },
+  "0abf68fad5004f5f8ce3f18c5b11e7e3-2.json": {
+    "score": 75.2580367950355,
+    "cases": [
+      {
+        "case_id": "decode-1-kv2",
+        "passed": true,
+        "elapsed_us": 15.5236
+      },
+      {
+        "case_id": "decode-1-kv4",
+        "passed": true,
+        "elapsed_us": 15.2308
+      },
+      {
+        "case_id": "small-32-kv2",
+        "passed": true,
+        "elapsed_us": 14.1144
+      },
+      {
+        "case_id": "small-64-kv4",
+        "passed": true,
+        "elapsed_us": 17.606
+      },
+      {
+        "case_id": "medium-256-kv4",
+        "passed": true,
+        "elapsed_us": 20.47
+      },
+      {
+        "case_id": "medium-256-bias",
+        "passed": true,
+        "elapsed_us": 28.2648
+      },
+      {
+        "case_id": "prefill-1024-kv4",
+        "passed": true,
+        "elapsed_us": 47.206001
+      }
+    ]
+  },
+  "a60d39bcc43349b7b868e523c8df4695-1.json": {
+    "score": 73.96239307496106,
+    "cases": [
+      {
+        "case_id": "decode-1-kv2",
+        "passed": true,
+        "elapsed_us": 13.5192
+      },
+      {
+        "case_id": "decode-1-kv4",
+        "passed": true,
+        "elapsed_us": 13.5084
+      },
+      {
+        "case_id": "small-32-kv2",
+        "passed": true,
+        "elapsed_us": 18.6276
+      },
+      {
+        "case_id": "small-64-kv4",
+        "passed": true,
+        "elapsed_us": 20.2
+      },
+      {
+        "case_id": "medium-256-kv4",
+        "passed": true,
+        "elapsed_us": 26.1752
+      },
+      {
+        "case_id": "medium-256-bias",
+        "passed": true,
+        "elapsed_us": 27.7988
+      },
+      {
+        "case_id": "prefill-1024-kv4",
+        "passed": true,
+        "elapsed_us": 59.6608
+      }
+    ]
+  },
+  "a60d39bcc43349b7b868e523c8df4695-2.json": {
+    "score": 78.05649578127141,
+    "cases": [
+      {
+        "case_id": "decode-1-kv2",
+        "passed": true,
+        "elapsed_us": 12.434
+      },
+      {
+        "case_id": "decode-1-kv4",
+        "passed": true,
+        "elapsed_us": 12.6748
+      },
+      {
+        "case_id": "small-32-kv2",
+        "passed": true,
+        "elapsed_us": 13.5588
+      },
+      {
+        "case_id": "small-64-kv4",
+        "passed": true,
+        "elapsed_us": 18.2684
+      },
+      {
+        "case_id": "medium-256-kv4",
+        "passed": true,
+        "elapsed_us": 23.2356
+      },
+      {
+        "case_id": "medium-256-bias",
+        "passed": true,
+        "elapsed_us": 34.0536
+      },
+      {
+        "case_id": "prefill-1024-kv4",
+        "passed": true,
+        "elapsed_us": 54.6512
+      }
+    ]
+  }
+}
